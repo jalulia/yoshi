@@ -14,6 +14,14 @@
 
 ---
 
+## v7.4 — 28 December 2026
+
+- Added § 06 Physical Buildout immediately after YoshiOS. Its stable ID is `sec-buildout`. The old IDs still map to the same saved content, including `sec-08` for the tracker, now displayed as § 09.
+- Keep each assembly’s guide, tests, X1C kit, component archive and illustration together in `buildout/<revision>/`. Use relative links so they work both locally and under the Pages project path.
+- The 03B guide includes the T3 fit instructions. The 02D kit includes the interchangeable 02C faces. Keep the test pieces in sync with the current ZIP when revising an assembly.
+
+---
+
 ## v7.2 — 21 May 2026
 
 **Fixes:**
@@ -44,7 +52,7 @@ Single HTML file. No build step, no frameworks, no npm. All CSS in one `<style>`
 ### Script blocks (in order)
 1. **DossierApp** — shared Supabase config (`sb()`, `storage()` helpers), version constants
 2. **Quick-Jump + Formatting Bar + TOC Manager + Block Insertion** — all UI features
-3. **§ 08 Tracker** — standalone task tracker with drag/drop, its own undo stack
+3. **§ 09 Tracker** — standalone task tracker with drag/drop, its own undo stack
 4. **Section Editor** — contenteditable per-section, save/cancel, SVG protection
 
 ### Supabase tables
@@ -54,7 +62,7 @@ Single HTML file. No build step, no frameworks, no npm. All CSS in one `<style>`
 | `dossier_sections` | 9+ rows: section id, sort_order, title, subtitle |
 | `dossier_files` | Uploaded file metadata (references Storage paths) |
 | `section_content` | Saved section HTML (id → html blob) |
-| `tasks` | § 08 tracker items (pre-existing) |
+| `tasks` | § 09 tracker items (pre-existing) |
 
 ### Supabase Storage
 - Bucket: `dossier-files` (public)
@@ -81,7 +89,7 @@ Single HTML file. No build step, no frameworks, no npm. All CSS in one `<style>`
 - **Floating toolbar** — appears on text selection inside editing sections. Dark bar with B (bold), I (italic), link icon.
 - **Link popover** — click link icon → URL input appears. Enter to apply. Empty URL removes link. Pre-fills existing link href.
 - **Keyboard shortcuts** — Ctrl/Cmd+B (bold), Ctrl/Cmd+I (italic), Ctrl/Cmd+K (link), Ctrl/Cmd+Z (undo, browser native).
-- **Scope** — only fires inside editing sections, not in inputs, not in § 08 tracker.
+- **Scope** — only fires inside editing sections, not in inputs, not in § 09 tracker.
 
 ### SVG Protection
 - **Locked by default** — all `.figure` and `.fig-frame` elements get `contenteditable="false"` on edit enter. CSS `pointer-events: none` on SVGs.
@@ -238,7 +246,7 @@ DossierApp.storage('object/dossier-files/' + path, {
 | TOC subtitles ≠ section tags | Manual text drift | Reconciled all 9 sections, added Supabase source-of-truth reconciliation on load |
 | Ghost edit buttons after reload | `sec.innerHTML` saved with buttons inside | Sanitize on save (strip buttons) + sanitize on load + `wireSection` strips before adding |
 | Edit button rendering glitch | 7px font + 1px border = checkbox appearance | Bumped to 9px, kept bordered green box style per preference |
-| Ctrl+Z broken globally | § 08 tracker's global `Ctrl+Z` handler called `preventDefault` on all sections | Scoped to only fire when `sec-08.contains(document.activeElement)` |
+| Ctrl+Z broken globally | § 09 tracker's global `Ctrl+Z` handler called `preventDefault` on all sections | Scoped to only fire when `sec-08.contains(document.activeElement)` |
 | Ctrl+Z broken in contenteditable | Explicit `execCommand('undo')` with `preventDefault` intercepted browser native undo | Removed explicit handler entirely, browser handles natively |
 | SVG editable without double-click | CSS `pointer-events: none` doesn't override `contentEditable` | Set `contenteditable="false"` on `.figure`/`.fig-frame` elements via JS |
 | Add-points invisible | `height: 0; opacity: 0` with no hover zone | Changed to `padding: 10px 0; opacity: 0.5` in edit mode |

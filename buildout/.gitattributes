@@ -1,0 +1,7 @@
+# Preserve the original bytes of the workshop downloads on every platform.
+*.pdf binary
+*.f3d binary
+*.3mf binary
+*.zip binary
+*.webp binary
+*.svg text eol=lf

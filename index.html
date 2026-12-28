@@ -1746,6 +1746,74 @@
   }
   .colophon p { line-height: 1.7; }
 
+  /* Physical buildout · one illustrated assembly per editor block */
+  .build-part {
+    display: grid;
+    grid-template-columns: 39% 1fr;
+    gap: 32px;
+    align-items: center;
+    margin-left: 60px;
+    padding: 26px 0;
+    border-top: 1px solid var(--rule);
+    scroll-margin-top: 72px;
+    break-inside: avoid;
+  }
+  .build-view img { display: block; width: 100%; height: auto; }
+  .build-part h3 { display: flex; align-items: baseline; gap: 12px; line-height: 1.3; }
+  .build-part h3 span {
+    font: 500 12px var(--mono);
+    letter-spacing: .06em;
+    color: var(--signal);
+  }
+  .build-part p { margin: 9px 0 12px; color: var(--ink-mid); line-height: 1.6; }
+  .build-part a { color: var(--ink); text-decoration: none; }
+  .build-part small {
+    font: 10px var(--mono);
+    color: var(--ink-mid);
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+  .build-guide { display: inline-flex; gap: 10px; align-items: center; font-weight: 600; }
+  .build-guide span { color: var(--signal); font-size: 17px; }
+  .build-files {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 18px;
+    margin-top: 4px;
+    list-style: none;
+    font-size: 13px;
+  }
+  .build-files a { display: inline-block; padding: 5px 0; }
+  .build-files small { margin-left: 2px; }
+  .build-files a::before { content: "↓"; margin-right: 5px; color: var(--signal); }
+  .build-part a:hover, .build-part a:focus-visible {
+    text-decoration: underline;
+    text-decoration-color: var(--signal);
+    text-underline-offset: 4px;
+  }
+  .build-view:is(:hover, :focus-visible) { outline: 1px solid var(--signal); }
+  .build-note { padding-top: 20px; border-top: 1px solid var(--rule); max-width: none; }
+  .build-note p { font-size: 13px; color: var(--ink-mid); }
+  @media screen and (max-width: 760px) {
+    .build-part { margin-left: 0; gap: 20px; }
+    .build-files { column-gap: 16px; }
+    .build-files a, .build-guide { min-height: 40px; display: inline-flex; align-items: center; }
+    .build-files small { margin-left: 5px; }
+  }
+  @media screen and (max-width: 620px) {
+    .build-part { grid-template-columns: 1fr; gap: 18px; }
+    #sec-buildout .section-name { font-size: clamp(19px, 6vw, 32px); }
+    .build-files { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8px; }
+    .build-files a { font-size: clamp(12px, 3.3vw, 14px); }
+  }
+  @media screen and (max-width: 350px) {
+    .build-files { grid-template-columns: 1fr; }
+  }
+  @media print {
+    #sec-buildout { break-inside: auto; }
+    .build-part { grid-template-columns: 34% 1fr; margin-left: 0; }
+  }
+
   /* ==========================================================
      RESPONSIVE
      ========================================================== */
@@ -1878,9 +1946,9 @@
   <div class="cover-strip"></div>
 
   <div class="cover-head">
-    <div class="left">Project Dossier · v7.3</div>
+    <div class="left">Project Dossier · v7.4</div>
     <div class="center">DOC&nbsp;·&nbsp;YO&#8209;001</div>
-    <div class="right">Compiled 21 May 2026</div>
+    <div class="right">Compiled 28 December 2026</div>
   </div>
 
   <!-- watermark van behind everything -->
@@ -1947,7 +2015,7 @@
       </div>
       <div>
         <dt>Date</dt>
-        <dd>21 May 2026<br><span class="meta-sub">v7.3 · revision live</span></dd>
+        <dd>28 December 2026<br><span class="meta-sub">v7.4 · revision live</span></dd>
       </div>
     </dl>
   </div>
@@ -1973,10 +2041,11 @@
       <li><a href="#sec-03"><span class="toc-num">§ 03</span><span class="toc-name">Electrical System<span>Starter · House · Solar · Charge Paths</span></span><span class="toc-page">06</span></a></li>
       <li><a href="#sec-04"><span class="toc-num">§ 04</span><span class="toc-name">Bench &amp; Bed Assembly<span>Structural · Foam · Soft Goods</span></span><span class="toc-page">09</span></a></li>
       <li><a href="#sec-05"><span class="toc-num">§ 05</span><span class="toc-name">YoshiOS<span>Onboard Compute · Telemetry</span></span><span class="toc-page">12</span></a></li>
-      <li><a href="#sec-06"><span class="toc-num">§ 06</span><span class="toc-name">Sound &amp; Insulation Strategy<span>Acoustic · Two Stacks Compared</span></span><span class="toc-page">15</span></a></li>
-      <li><a href="#sec-07"><span class="toc-num">§ 07</span><span class="toc-name">Service Record<span>Maintenance · Repair Chronology</span></span><span class="toc-page">17</span></a></li>
-      <li><a href="#sec-08"><span class="toc-num">§ 08</span><span class="toc-name">Open Items &amp; To-Do<span>Exterior · Interior · OS</span></span><span class="toc-page">19</span></a></li>
-      <li><a href="#sec-09"><span class="toc-num">§ 09</span><span class="toc-name">Material Resources<span>Standing References</span></span><span class="toc-page">21</span></a></li>
+      <li><a href="#sec-buildout"><span class="toc-num">§ 06</span><span class="toc-name">Physical Buildout<span>Dash &amp; Console · Workshop Guides</span></span><span class="toc-page">15</span></a></li>
+      <li><a href="#sec-06"><span class="toc-num">§ 07</span><span class="toc-name">Sound &amp; Insulation Strategy<span>Acoustic · Two Stacks Compared</span></span><span class="toc-page">17</span></a></li>
+      <li><a href="#sec-07"><span class="toc-num">§ 08</span><span class="toc-name">Service Record<span>Maintenance · Repair Chronology</span></span><span class="toc-page">19</span></a></li>
+      <li><a href="#sec-08"><span class="toc-num">§ 09</span><span class="toc-name">Open Items &amp; To-Do<span>Exterior · Interior · OS</span></span><span class="toc-page">21</span></a></li>
+      <li><a href="#sec-09"><span class="toc-num">§ 10</span><span class="toc-name">Material Resources<span>Standing References</span></span><span class="toc-page">23</span></a></li>
     </ol>
   </div>
 </div>
@@ -2649,18 +2718,112 @@
 </div>
 
 <!-- ============================================================
-     § 06 — SOUND & INSULATION
+     § 06 — PHYSICAL BUILDOUT
 ============================================================ -->
 <div class="page">
   <div class="running-head">
     <div>Yoshi Dossier</div>
-    <div class="center">§ 06 &middot; Sound &amp; Insulation</div>
+    <div class="center">§ 06 &middot; Physical Buildout</div>
     <div class="right">15</div>
+  </div>
+
+  <section class="section" id="sec-buildout">
+    <div class="section-head">
+      <div class="section-num">§ 06</div>
+      <div class="section-name">Physical Buildout</div>
+      <div class="section-tag">Dash &amp; Console · Workshop Guides</div>
+    </div>
+
+    <div class="prose">
+      <p class="lead">From the cassette drawer to the shifter, the console follows the lines of Yoshi&rsquo;s original steel dash. Each assembly has a small test print to check the fit in the van.</p>
+    </div>
+
+    <article class="build-part" id="build-01e" aria-labelledby="part-01E">
+      <a class="build-view" href="buildout/01E/01E.webp" target="_blank" rel="noopener">
+        <img src="buildout/01E/01E.webp" width="1280" height="884" loading="lazy" alt="Orange cassette player extended from the cocoa fascia on twin runners">
+      </a>
+      <div>
+        <h3 class="sub-name" id="part-01E"><span>01E</span> Audio panel &amp; cassette drawer</h3>
+        <p>Slide the ribbed key down to release the WE-001. The drawer pulls out 92 mm so the lid can lift while the player stays in its frame. Test the latch with the audio cable connected.</p>
+        <a class="build-guide" href="buildout/01E/Yoshi-01E-workshop-guide.pdf" target="_blank" rel="noopener">Open 01E guide <small>PDF &middot; 4 pages</small> <span aria-hidden="true">↗</span></a>
+        <ul class="build-files" aria-label="01E downloads">
+          <li><a href="buildout/01E/Yoshi-01E-fit-checks.3mf" download>Eject test <small>3MF</small></a></li>
+          <li><a href="buildout/01E/Yoshi-01E-X1C-audio-study.zip" download>Print kit <small>ZIP</small></a></li>
+          <li><a href="buildout/01E/Yoshi-01E-audio-panel.f3d" download>Fusion <small>F3D</small></a></li>
+          <li><a href="buildout/01E/Yoshi-01E-transfers.svg" download>Ivory transfers <small>SVG</small></a></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="build-part" id="build-02d" aria-labelledby="part-02D">
+      <a class="build-view" href="buildout/02D/02D.webp" target="_blank" rel="noopener">
+        <img src="buildout/02D/02D.webp" width="1280" height="884" loading="lazy" alt="Two columns of four cassette slots pulled forward from the green carrier">
+      </a>
+      <div>
+        <h3 class="sub-name" id="part-02D"><span>02D</span> Inset storage</h3>
+        <p>Two removable hooks catch the lip of the printed controls housing. Fit them before installing the eight-tape rack. Swap between cased tapes, loose tapes, a sunglasses tray or a blank face.</p>
+        <a class="build-guide" href="buildout/02D/Yoshi-02D-workshop-guide.pdf" target="_blank" rel="noopener">Open 02D guide <small>PDF &middot; 6 pages</small> <span aria-hidden="true">↗</span></a>
+        <ul class="build-files" aria-label="02D downloads">
+          <li><a href="buildout/02D/Yoshi-02D-hooks-test.3mf" download>Hook test <small>3MF</small></a></li>
+          <li><a href="buildout/02D/Yoshi-02D-X1C-storage.zip" download>Print kit <small>ZIP</small></a></li>
+          <li><a href="buildout/02D/Yoshi-02D-storage.f3d" download>Fusion <small>F3D</small></a></li>
+          <li><a href="buildout/02D/Yoshi-02D-insert-test.3mf" download>Insert test <small>3MF</small></a></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="build-part" id="build-03b" aria-labelledby="part-03B">
+      <a class="build-view" href="buildout/03B/03B.webp" target="_blank" rel="noopener">
+        <img src="buildout/03B/03B.webp" width="1280" height="884" loading="lazy" alt="Lift-out access cover between two cocoa wings with a continuous molded channel">
+      </a>
+      <div>
+        <h3 class="sub-name" id="part-03B"><span>03B</span> Access panel &amp; side wings</h3>
+        <p>The horizontal channel continues across both wings and the lift-out cover. Test the wing mounts first. Align the channel before tightening the four screws that hold the surround in place.</p>
+        <a class="build-guide" href="buildout/03B/Yoshi-03B-mounting-guide.pdf" target="_blank" rel="noopener">Open 03B guide <small>PDF &middot; 3 pages</small> <span aria-hidden="true">↗</span></a>
+        <ul class="build-files" aria-label="03B downloads">
+          <li><a href="buildout/03B/Yoshi-03B-test-mounts.3mf" download>Mount test <small>3MF</small></a></li>
+          <li><a href="buildout/03B/Yoshi-03B-X1C-service-mounts.zip" download>Print kit <small>ZIP</small></a></li>
+          <li><a href="buildout/03B/Yoshi-03B-service-panel.f3d" download>Fusion <small>F3D</small></a></li>
+          <li><a href="buildout/03B/Yoshi-03B-test-fit.3mf" download>Slider test <small>3MF</small></a></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="build-part" id="build-02g" aria-labelledby="part-02G">
+      <a class="build-view" href="buildout/02G/02G.webp" target="_blank" rel="noopener">
+        <img src="buildout/02G/02G.webp" width="1280" height="884" loading="lazy" alt="Contoured H-pattern plate with an ivory shift legend and recessed tray">
+      </a>
+      <div>
+        <h3 class="sub-name" id="part-02G"><span>02G</span> H-pattern shifter plate</h3>
+        <p>The contoured plate rises 5 mm above the console. Try the gauge in all four gears, across neutral and in push-down reverse before printing the plate.</p>
+        <a class="build-guide" href="buildout/02G/Yoshi-02G-workshop-guide.pdf" target="_blank" rel="noopener">Open 02G guide <small>PDF &middot; 3 pages</small> <span aria-hidden="true">↗</span></a>
+        <ul class="build-files" aria-label="02G downloads">
+          <li><a href="buildout/02G/Yoshi-02G-H-travel-gauge.3mf" download>Travel gauge <small>3MF</small></a></li>
+          <li><a href="buildout/02G/Yoshi-02G-X1C-H-shifter.zip" download>Print kit <small>ZIP</small></a></li>
+          <li><a href="buildout/02G/Yoshi-02G-H-shifter.f3d" download>Fusion <small>F3D</small></a></li>
+        </ul>
+      </div>
+    </article>
+
+    <div class="prose build-note">
+      <p><strong>Print setup</strong> &middot; Bambu X1 Carbon, 0.4 mm nozzle, 100% scale. The kits include unsliced 3MF plates and individual STL files. Check clearances before paint and test the hardware in the van before modifying any printed supports.</p>
+    </div>
+  </section>
+</div>
+
+<!-- ============================================================
+     § 07 — SOUND & INSULATION
+============================================================ -->
+<div class="page">
+  <div class="running-head">
+    <div>Yoshi Dossier</div>
+    <div class="center">§ 07 &middot; Sound &amp; Insulation</div>
+    <div class="right">17</div>
   </div>
 
   <section class="section" id="sec-06">
     <div class="section-head">
-      <div class="section-num">§ 06</div>
+      <div class="section-num">§ 07</div>
       <div class="section-name">Sound &amp; Insulation Strategy</div>
       <div class="section-tag">Acoustic · Two Stacks Compared</div>
     </div>
@@ -2742,18 +2905,18 @@
 </div>
 
 <!-- ============================================================
-     § 07 — SERVICE RECORD
+     § 08 — SERVICE RECORD
 ============================================================ -->
 <div class="page">
   <div class="running-head">
     <div>Yoshi Dossier</div>
-    <div class="center">§ 07 &middot; Service Record</div>
-    <div class="right">17</div>
+    <div class="center">§ 08 &middot; Service Record</div>
+    <div class="right">19</div>
   </div>
 
   <section class="section" id="sec-07">
     <div class="section-head">
-      <div class="section-num">§ 07</div>
+      <div class="section-num">§ 08</div>
       <div class="section-name">Service Record</div>
       <div class="section-tag">Maintenance · Repair Chronology</div>
     </div>
@@ -2778,18 +2941,18 @@
 </div>
 
 <!-- ============================================================
-     § 08 — OPEN ITEMS & TO-DO
+     § 09 — OPEN ITEMS & TO-DO
 ============================================================ -->
 <div class="page">
   <div class="running-head">
     <div>Yoshi Dossier</div>
-    <div class="center">§ 08 &middot; Open Items</div>
-    <div class="right">19</div>
+    <div class="center">§ 09 &middot; Open Items</div>
+    <div class="right">21</div>
   </div>
 
   <section class="section" id="sec-08">
     <div class="section-head">
-      <div class="section-num">§ 08</div>
+      <div class="section-num">§ 09</div>
       <div class="section-name">Open Items &amp; To-Do</div>
       <div class="section-tag">Exterior · Interior · OS</div>
     </div>
@@ -2809,18 +2972,18 @@
 </div>
 
 <!-- ============================================================
-     § 09 — MATERIAL RESOURCES
+     § 10 — MATERIAL RESOURCES
 ============================================================ -->
 <div class="page">
   <div class="running-head">
     <div>Yoshi Dossier</div>
-    <div class="center">§ 09 &middot; Material Resources</div>
-    <div class="right">21</div>
+    <div class="center">§ 10 &middot; Material Resources</div>
+    <div class="right">23</div>
   </div>
 
   <section class="section" id="sec-09">
     <div class="section-head">
-      <div class="section-num">§ 09</div>
+      <div class="section-num">§ 10</div>
       <div class="section-name">Material Resources</div>
       <div class="section-tag">Standing References</div>
     </div>
@@ -2851,7 +3014,7 @@
       </div>
       <div>
         <h5>Document</h5>
-        <p>Yoshi Project Dossier<br>v7.3 · compiled 21 May 2026<br>DOC · YO-001</p>
+        <p>Yoshi Project Dossier<br>v7.4 · compiled 28 December 2026<br>DOC · YO-001</p>
       </div>
     </div>
   </section>
@@ -2873,8 +3036,8 @@ window.DossierApp = (function() {
   const SUPABASE_URL = 'https://odhvdtlhgvrpxcxsuzke.supabase.co';
   const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9kaHZkdGxoZ3ZycHhjeHN1emtlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzkxNDAyNDgsImV4cCI6MjA5NDcxNjI0OH0.b3Df-ifRyqKECA2PV0cFHTj12KK6xMzaZu_w7xN99uU';
 
-  const VERSION = 'v7.3';
-  const COMPILED = '21 May 2026';
+  const VERSION = 'v7.4';
+  const COMPILED = '28 December 2026';
 
   /* Shared Supabase REST helper */
   function sb(path, opts) {
@@ -4169,7 +4332,7 @@ document.addEventListener('click', function(e) {
 
 <script>
 /* ─────────────────────────────────────────────
-   § 08 Live Tracker v3 — Supabase
+   § 09 Live Tracker v3 — Supabase
    No auth needed. Both users just open & edit.
    ───────────────────────────────────────────── */
 (function() {
@@ -4184,9 +4347,9 @@ document.addEventListener('click', function(e) {
   const PRIORITY_CYCLE = ['primary','secondary','done'];
   const MARKS = { primary:'○', secondary:'○', done:'✓', bonus:'○' };
   const SECTION_META = [
-    {id:'exterior', num:'08.1', name:'Exterior & body'},
-    {id:'interior', num:'08.2', name:'Interior & cabinetry'},
-    {id:'yoshios',  num:'08.3', name:'YoshiOS'}
+    {id:'exterior', num:'09.1', name:'Exterior & body'},
+    {id:'interior', num:'09.2', name:'Interior & cabinetry'},
+    {id:'yoshios',  num:'09.3', name:'YoshiOS'}
   ];
 
   let _data = null, _saveTimer = null, _deletedIds = [];
@@ -4385,7 +4548,7 @@ document.addEventListener('click', function(e) {
 
     // Bonus
     const bonusItems = (_data.bonus || []).slice().sort((a,b) => (a.order||0) - (b.order||0));
-    html += '<div class="sub-head" data-section="bonus"><div class="sub-num">§ 08.4</div><div class="sub-name">Bonus</div></div>';
+    html += '<div class="sub-head" data-section="bonus"><div class="sub-num">§ 09.4</div><div class="sub-name">Bonus</div></div>';
     html += '<ul class="status-list" data-section="bonus" data-priority="bonus">';
     bonusItems.forEach(item => { html += renderItem(item, true); });
     html += '</ul>';
@@ -4802,6 +4965,10 @@ document.addEventListener('click', function(e) {
           const temp = document.createElement('div');
           temp.innerHTML = row.html;
           temp.querySelectorAll('.section-edit-btn, .add-point, .table-controls, .svg-edit-hint, .block-delete').forEach(el => el.remove());
+          // Saved headers predate changes to the order of the printed sections.
+          const currentNum = sec.querySelector('.section-num');
+          const savedNum = temp.querySelector('.section-num');
+          if (currentNum && savedNum) savedNum.textContent = currentNum.textContent;
           sec.innerHTML = temp.innerHTML;
           wireSection(sec);
         }
