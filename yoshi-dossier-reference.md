@@ -14,6 +14,16 @@
 
 ---
 
+## v7.6 — 30 December 2026
+
+- Expanded § 06 to ten workshop entries. Keep the original article IDs and direct downloads available for existing links. The 02D inserts and 02G H-pattern gauge are earlier designs. The gauge contacted the shifter in third and fourth.
+- Use the 14H hood and template with the separate 14G carrier study. The older trim in the 14G fit study is retained for context. Vehicle anchors remain unresolved.
+- Added the 01G-C controls and transfer proof, 01F measured face and gauge for the 01E drawer, and the matched R1 beam and runners.
+- Pair the 02K1 aligned rack with the included 02K frame. Start with the three-bay test. The 02L1 reservoir and pocket use the existing flap.
+- Keep the GoWesty plates and source register separate from the workshop downloads.
+
+---
+
 ## v7.4 — 28 December 2026
 
 - Added § 06 Physical Buildout immediately after YoshiOS. Its stable ID is `sec-buildout`. The old IDs still map to the same saved content, including `sec-08` for the tracker, now displayed as § 09.

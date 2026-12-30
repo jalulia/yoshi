@@ -4,4 +4,6 @@
 *.3mf binary
 *.zip binary
 *.webp binary
+*.png binary
+*.step binary
 *.svg text eol=lf

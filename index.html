@@ -1747,6 +1747,25 @@
   .colophon p { line-height: 1.7; }
 
   /* Physical buildout · one illustrated assembly per editor block */
+  .build-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+    margin: 0 0 18px 60px;
+    font: 500 12px var(--mono);
+  }
+  .build-nav a, .build-part p a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--signal);
+    text-underline-offset: 4px;
+  }
+  .build-nav a { padding: 6px 0; }
+  .build-nav a:is(:hover, :focus-visible), .build-part p a:hover { color: var(--signal); }
+  .build-part h3 span { white-space: nowrap; }
+  .build-archive { margin-top: 16px; }
+  @media screen and (max-width: 760px) { .build-nav { margin-left: 0; } }
+  @media print { .build-nav { display: none; } }
   .build-part {
     display: grid;
     grid-template-columns: 39% 1fr;
@@ -2173,7 +2192,7 @@
   <div class="cover-strip"></div>
 
   <div class="cover-head">
-    <div class="left">Project Dossier · v7.5</div>
+    <div class="left">Project Dossier · v7.6</div>
     <div class="center">DOC&nbsp;·&nbsp;YO&#8209;001</div>
     <div class="right">Compiled 30 December 2026</div>
   </div>
@@ -2242,7 +2261,7 @@
       </div>
       <div>
         <dt>Date</dt>
-        <dd>30 December 2026<br><span class="meta-sub">v7.5 · revision live</span></dd>
+        <dd>30 December 2026<br><span class="meta-sub">v7.6 · revision live</span></dd>
       </div>
     </dl>
   </div>
@@ -2995,8 +3014,88 @@
     </div>
 
     <div class="prose">
-      <p class="lead">From the cassette drawer to the shifter, the console follows the lines of Yoshi&rsquo;s original steel dash. Each assembly has a small test print to check the fit in the van.</p>
+      <p class="lead">From the display down to the shifter, the new console follows the lines of Yoshi&rsquo;s steel dash. Start with the fit checks before printing a full assembly.</p>
     </div>
+
+    <nav class="build-nav" aria-label="Workshop guides">
+      <a href="#build-14h">Display</a>
+      <a href="#build-01g-c">Controls</a>
+      <a href="#build-01f">Audio</a>
+      <a href="#build-02k1">Tape rack</a>
+      <a href="#build-03b">Access panel</a>
+      <a href="#build-02l1">Under the flap</a>
+      <a href="#build-02d">Earlier designs</a>
+    </nav>
+
+    <article class="build-part" id="build-14h" aria-labelledby="part-14H">
+      <a class="build-view" href="buildout/14H/Yoshi-14H-front.png" target="_blank" rel="noopener">
+        <img src="buildout/14H/Yoshi-14H-front.png" width="1260" height="960" loading="lazy" alt="The display hood and recessed bezel above the controls support">
+      </a>
+      <div>
+        <h3 class="sub-name" id="part-14H"><span>14H</span> Display shroud &amp; removable bezel</h3>
+        <p>The hood keeps its original dash fit. An open floor makes room for the cable drop and access to the four hidden screws. Try the empty hood first. Check the vent lip in the van and verify the template against the printed controls support.</p>
+        <a class="build-guide" href="buildout/14H/Yoshi-14H-shroud.pdf" target="_blank" rel="noopener">Open 14H guide <small>PDF &middot; 3 pages</small> <span aria-hidden="true">↗</span></a>
+        <ul class="build-files" aria-label="14H downloads">
+          <li><a href="buildout/14H/Yoshi-14H-template.pdf" download>Full-size template <small>PDF</small></a></li>
+          <li><a href="buildout/14H/Yoshi-14H-mounting-study.zip" download>Mounting study <small>ZIP</small></a></li>
+          <li><a href="buildout/14H/Yoshi-14H-shroud.step" download>Shroud <small>STEP</small></a></li>
+          <li><a href="buildout/14H/Yoshi-14H-bezel.step" download>Bezel <small>STEP</small></a></li>
+          <li><a href="buildout/14H/Yoshi-14H-interfaces.step" download>Mounts <small>STEP</small></a></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="build-part" id="build-14g" aria-labelledby="part-14G">
+      <a class="build-view" href="buildout/14G/Yoshi-14G-cradle.png" target="_blank" rel="noopener">
+        <img src="buildout/14G/Yoshi-14G-cradle.png" width="1200" height="850" loading="lazy" alt="Metal carrier with four isolated feet and two short upper brackets">
+      </a>
+      <div>
+        <h3 class="sub-name" id="part-14G"><span>14G</span> Isolated CRT carrier</h3>
+        <p>Four cushioned mounts carry the tube independently of the hood. The fit study shows the earlier trim. Use 14H for the shroud and bezel. <strong>Bench study only.</strong> The tube tabs, loads and vehicle anchors still need verification before road use.</p>
+        <a class="build-guide" href="buildout/14G/Yoshi-14G-cradle.pdf" target="_blank" rel="noopener">Open 14G guide <small>PDF &middot; 2 pages</small> <span aria-hidden="true">↗</span></a>
+        <ul class="build-files" aria-label="14G downloads">
+          <li><a href="buildout/14G/Yoshi-14G-isolated-feet.step" download>Mounts <small>STEP</small></a></li>
+          <li><a href="buildout/14G/Yoshi-14G-bushing.png" download>Bushing detail <small>PNG</small></a></li>
+          <li><a href="buildout/14G/Yoshi-14G-fit-study.step" download>14G fit study <small>STEP</small></a></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="build-part" id="build-01g-c" aria-labelledby="part-01G-C">
+      <a class="build-view" href="buildout/01G-C/Yoshi-01G-C-Fusion-transfers.png" target="_blank" rel="noopener">
+        <img src="buildout/01G-C/Yoshi-01G-C-Fusion-transfers.png" width="1460" height="690" loading="lazy" alt="Ivory legends on the cocoa upper controls, with the audio panel below">
+      </a>
+      <div>
+        <h3 class="sub-name" id="part-01G-C"><span>01G-C</span> Upper controls</h3>
+        <p>SYS wakes the console. Turn SCREEN to dim the display or press it to go dark. PAGE turns to browse and presses to select. Try the full-size paper layout for reach, then print the rocker and encoder test before the fascia.</p>
+        <a class="build-guide" href="buildout/01G-C/Yoshi-01G-C-hardware.pdf" target="_blank" rel="noopener">Open 01G-C guide <small>PDF &middot; 2 pages</small> <span aria-hidden="true">↗</span></a>
+        <ul class="build-files" aria-label="01G-C downloads">
+          <li><a href="buildout/01G-C/Yoshi-01G-C-hybrid.pdf" download>Paper layout <small>PDF</small></a></li>
+          <li><a href="buildout/01G-C/Yoshi-01G-C-fit.3mf" download>Switch test <small>3MF</small></a></li>
+          <li><a href="buildout/01G-C/Yoshi-01G-C-bench-kit.zip" download>Bench kit <small>ZIP</small></a></li>
+          <li><a href="buildout/01G-C/Yoshi-01G-C-assembly.step" download>Assembly <small>STEP</small></a></li>
+          <li><a href="buildout/01G-C/Yoshi-01G-C-ivory-transfers.pdf" download>Transfers <small>PDF</small></a></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="build-part" id="build-01f" aria-labelledby="part-01F">
+      <a class="build-view" href="buildout/01F/Yoshi-01F-assembled.png" target="_blank" rel="noopener">
+        <img src="buildout/01F/Yoshi-01F-assembled.png" width="1420" height="540" loading="lazy" alt="Flush player face with a separate eject key and five aligned transport buttons">
+      </a>
+      <div>
+        <h3 class="sub-name" id="part-01F"><span>01F</span> Revised WE-001 drawer face</h3>
+        <p>The five 9.2 mm openings follow the measured buttons. Hold the thin gauge flush with the player at the bottom and right edges. On the assembled 01E drawer, the runners lift the player 2.5 mm above the face’s lower edge.</p>
+        <a class="build-guide" href="buildout/01F/Yoshi-01F-workshop-guide.pdf" target="_blank" rel="noopener">Open 01F guide <small>PDF &middot; 1 page</small> <span aria-hidden="true">↗</span></a>
+        <ul class="build-files" aria-label="01F downloads">
+          <li><a href="buildout/01F/Yoshi-01F-WE-001-flush-gauge.3mf" download>Flush gauge <small>3MF</small></a></li>
+          <li><a href="buildout/01F/Yoshi-01F-WE-001-drawer-face.3mf" download>Drawer face <small>3MF</small></a></li>
+          <li><a href="buildout/01F/Yoshi-01F-WE-001-fit-kit.zip" download>Fit kit <small>ZIP</small></a></li>
+          <li><a href="buildout/01F/Yoshi-01F-WE-001-drawer-face.step" download>Face <small>STEP</small></a></li>
+          <li><a href="buildout/01F/Yoshi-01F-transfers.svg" download>Transfers <small>SVG</small></a></li>
+        </ul>
+      </div>
+    </article>
 
     <article class="build-part" id="build-01e" aria-labelledby="part-01E">
       <a class="build-view" href="buildout/01E/01E.webp" target="_blank" rel="noopener">
@@ -3004,30 +3103,32 @@
       </a>
       <div>
         <h3 class="sub-name" id="part-01E"><span>01E</span> Audio panel &amp; cassette drawer</h3>
-        <p>Slide the ribbed key down to release the WE-001. The drawer pulls out 92 mm so the lid can lift while the player stays in its frame. Test the latch with the audio cable connected.</p>
+        <p>Slide the ribbed key down to release the drawer. It travels 92 mm so the player can stay in place for tape changes. Use the <a href="#build-01f">01F face and artwork</a> with this mechanism. The optional R1 runners and beam go together as a pair.</p>
         <a class="build-guide" href="buildout/01E/Yoshi-01E-workshop-guide.pdf" target="_blank" rel="noopener">Open 01E guide <small>PDF &middot; 4 pages</small> <span aria-hidden="true">↗</span></a>
         <ul class="build-files" aria-label="01E downloads">
           <li><a href="buildout/01E/Yoshi-01E-fit-checks.3mf" download>Eject test <small>3MF</small></a></li>
-          <li><a href="buildout/01E/Yoshi-01E-X1C-audio-study.zip" download>Print kit <small>ZIP</small></a></li>
+          <li><a href="buildout/01E/Yoshi-01E-X1C-audio-study.zip" download>Original kit <small>ZIP</small></a></li>
           <li><a href="buildout/01E/Yoshi-01E-audio-panel.f3d" download>Fusion <small>F3D</small></a></li>
-          <li><a href="buildout/01E/Yoshi-01E-transfers.svg" download>Ivory transfers <small>SVG</small></a></li>
+          <li><a href="buildout/01E/Yoshi-01E-transfers.svg" download>Original transfers <small>SVG</small></a></li>
+          <li><a href="buildout/01E/Yoshi-01E-R1-hardware.zip" download>R1 hardware <small>ZIP</small></a></li>
         </ul>
       </div>
     </article>
 
-    <article class="build-part" id="build-02d" aria-labelledby="part-02D">
-      <a class="build-view" href="buildout/02D/02D.webp" target="_blank" rel="noopener">
-        <img src="buildout/02D/02D.webp" width="1280" height="884" loading="lazy" alt="Two columns of four cassette slots pulled forward from the green carrier">
+    <article class="build-part" id="build-02k1" aria-labelledby="part-02K1">
+      <a class="build-view" href="buildout/02K1/Yoshi-02K1-aligned-combined.png" target="_blank" rel="noopener">
+        <img src="buildout/02K1/Yoshi-02K1-aligned-combined.png" width="1700" height="990" loading="lazy" alt="Two columns of four open tape bays with the top channel aligned to the audio panel">
       </a>
       <div>
-        <h3 class="sub-name" id="part-02D"><span>02D</span> Inset storage</h3>
-        <p>Two removable hooks catch the lip of the printed controls housing. Fit them before installing the eight-tape rack. Swap between cased tapes, loose tapes, a sunglasses tray or a blank face.</p>
-        <a class="build-guide" href="buildout/02D/Yoshi-02D-workshop-guide.pdf" target="_blank" rel="noopener">Open 02D guide <small>PDF &middot; 6 pages</small> <span aria-hidden="true">↗</span></a>
-        <ul class="build-files" aria-label="02D downloads">
-          <li><a href="buildout/02D/Yoshi-02D-hooks-test.3mf" download>Hook test <small>3MF</small></a></li>
-          <li><a href="buildout/02D/Yoshi-02D-X1C-storage.zip" download>Print kit <small>ZIP</small></a></li>
-          <li><a href="buildout/02D/Yoshi-02D-storage.f3d" download>Fusion <small>F3D</small></a></li>
-          <li><a href="buildout/02D/Yoshi-02D-insert-test.3mf" download>Insert test <small>3MF</small></a></li>
+        <h3 class="sub-name" id="part-02K1"><span>02K1</span> Open rails for eight cased tapes</h3>
+        <p>Each case rests on two side rails behind its own turn keeper. Load all three test bays and try lifting the middle case out through the open center. Check for rattles with the rear pads in place. The kit includes the matching green 02K frame.</p>
+        <a class="build-guide" href="buildout/02K1/Yoshi-02K1-workshop-guide.pdf" target="_blank" rel="noopener">Open 02K1 guide <small>PDF &middot; 2 pages</small> <span aria-hidden="true">↗</span></a>
+        <ul class="build-files" aria-label="02K1 downloads">
+          <li><a href="buildout/02K1/Yoshi-02K1-aligned-three-bay-test.3mf" download>Three-bay test <small>3MF</small></a></li>
+          <li><a href="buildout/02K1/Yoshi-02K1-aligned-kit.zip" download>Frame + rack kit <small>ZIP</small></a></li>
+          <li><a href="buildout/02K1/Yoshi-02K-frame.3mf" download>Frame <small>3MF</small></a></li>
+          <li><a href="buildout/02K1/Yoshi-02K1-aligned-rack.3mf" download>Rack <small>3MF</small></a></li>
+          <li><a href="buildout/02K1/Yoshi-02K1-aligned-rail-insert.step" download>Insert <small>STEP</small></a></li>
         </ul>
       </div>
     </article>
@@ -3049,13 +3150,52 @@
       </div>
     </article>
 
+    <article class="build-part" id="build-02l1" aria-labelledby="part-02L1">
+      <a class="build-view" href="buildout/02L1/Yoshi-02L1-loaded.png" target="_blank" rel="noopener">
+        <img src="buildout/02L1/Yoshi-02L1-loaded.png" width="1600" height="960" loading="lazy" alt="Storage reservoir with one cased phone and the separate small-items pocket">
+      </a>
+      <div>
+        <h3 class="sub-name" id="part-02L1"><span>02L1</span> Storage under the flap</h3>
+        <p>Two cleats locate a removable bin beneath the existing flap. Use the full 1.08 L bin or add a cased phone cradle and a lift-out pocket for small items. Check the opening and flap travel with the gauge before fixing the cleats.</p>
+        <a class="build-guide" href="buildout/02L1/Yoshi-02L1-workshop-guide.pdf" target="_blank" rel="noopener">Open 02L1 guide <small>PDF &middot; 3 pages</small> <span aria-hidden="true">↗</span></a>
+        <ul class="build-files" aria-label="02L1 downloads">
+          <li><a href="buildout/02L1/Yoshi-02L1-fit-check.3mf" download>Fit check <small>3MF</small></a></li>
+          <li><a href="buildout/02L1/Yoshi-02L1-X1C-under-flap.zip" download>Print kit <small>ZIP</small></a></li>
+          <li><a href="buildout/02L1/Yoshi-02L1-pocket.3mf" download>Pocket <small>3MF</small></a></li>
+          <li><a href="buildout/02L1/Yoshi-02L1-under-flap.step" download>Bin assembly <small>STEP</small></a></li>
+          <li><a href="buildout/02L1/Yoshi-02L1-pocket.step" download>Pocket <small>STEP</small></a></li>
+        </ul>
+      </div>
+    </article>
+
+    <div class="prose build-note build-archive">
+      <p><strong>Earlier designs</strong> &middot; Original files and fit notes for comparison.</p>
+    </div>
+
+    <article class="build-part" id="build-02d" aria-labelledby="part-02D">
+      <a class="build-view" href="buildout/02D/02D.webp" target="_blank" rel="noopener">
+        <img src="buildout/02D/02D.webp" width="1280" height="884" loading="lazy" alt="Two columns of four cassette slots pulled forward from the green carrier">
+      </a>
+      <div>
+        <h3 class="sub-name" id="part-02D"><span>02D</span> Inset storage</h3>
+        <p><strong>Earlier carrier.</strong> This kit preserves the loose-tape, cased-tape, sunglasses and blank inserts. For eight cases with individual keepers, use the <a href="#build-02k1">02K1 rack and included frame</a> together.</p>
+        <a class="build-guide" href="buildout/02D/Yoshi-02D-workshop-guide.pdf" target="_blank" rel="noopener">Open 02D guide <small>PDF &middot; 6 pages</small> <span aria-hidden="true">↗</span></a>
+        <ul class="build-files" aria-label="02D downloads">
+          <li><a href="buildout/02D/Yoshi-02D-hooks-test.3mf" download>Hook test <small>3MF</small></a></li>
+          <li><a href="buildout/02D/Yoshi-02D-X1C-storage.zip" download>Print kit <small>ZIP</small></a></li>
+          <li><a href="buildout/02D/Yoshi-02D-storage.f3d" download>Fusion <small>F3D</small></a></li>
+          <li><a href="buildout/02D/Yoshi-02D-insert-test.3mf" download>Insert test <small>3MF</small></a></li>
+        </ul>
+      </div>
+    </article>
+
     <article class="build-part" id="build-02g" aria-labelledby="part-02G">
       <a class="build-view" href="buildout/02G/02G.webp" target="_blank" rel="noopener">
         <img src="buildout/02G/02G.webp" width="1280" height="884" loading="lazy" alt="Contoured H-pattern plate with an ivory shift legend and recessed tray">
       </a>
       <div>
         <h3 class="sub-name" id="part-02G"><span>02G</span> H-pattern shifter plate</h3>
-        <p>The contoured plate rises 5 mm above the console. Try the gauge in all four gears, across neutral and in push-down reverse before printing the plate.</p>
+        <p><strong>Fit issue in third and fourth.</strong> The shaft touched the inner shoulders of this gauge during the test in Yoshi. Keep this version for reference only. The H-shaped cutout needs more clearance.</p>
         <a class="build-guide" href="buildout/02G/Yoshi-02G-workshop-guide.pdf" target="_blank" rel="noopener">Open 02G guide <small>PDF &middot; 3 pages</small> <span aria-hidden="true">↗</span></a>
         <ul class="build-files" aria-label="02G downloads">
           <li><a href="buildout/02G/Yoshi-02G-H-travel-gauge.3mf" download>Travel gauge <small>3MF</small></a></li>
@@ -3066,13 +3206,13 @@
     </article>
 
     <div class="prose build-note">
-      <p><strong>Print setup</strong> &middot; Bambu X1 Carbon, 0.4 mm nozzle, 100% scale. The kits include unsliced 3MF plates and individual STL files. Check clearances before paint and test the hardware in the van before modifying any printed supports.</p>
+      <p><strong>Print setup</strong> &middot; Bambu X1 Carbon, 0.4 mm nozzle, 100% scale. Slice the 3MF plates for your material and check moving parts before paint. Print paper templates at actual size and measure the scale marks before transferring any holes.</p>
     </div>
   </section>
 
   <aside class="reference-insert" id="reference-cockpit" aria-labelledby="reference-cockpit-title">
     <header class="reference-heading"><div><span class="reference-eyebrow">Assembly references / 02</span><h3 id="reference-cockpit-title">Cabin assemblies, custom build</h3></div><a href="#reference-register">Source register</a></header>
-    <p class="reference-intro">Seat and door assembly references provide context around the console. Matt’s four guides above remain the source for the printed assemblies and their fit checks.</p>
+    <p class="reference-intro">Seat and door assembly references provide context around the console. The workshop guides above cover the printed assemblies and their fit checks.</p>
     <div class="reference-pair">
       <figure class="reference-plate" id="plate-gw-02" data-reference-id="GW-02">
       <a class="reference-stage reference-open" href="assets/schematics/front-seat-swivel.jpg" target="_blank" rel="noopener" aria-label="Enlarge Front seat &amp; swivel base" data-plate-title="Front seat &amp; swivel base">
@@ -3332,7 +3472,7 @@
       </div>
       <div>
         <h5>Document</h5>
-        <p>Yoshi Project Dossier<br>v7.5 · compiled 30 December 2026<br>DOC · YO-001</p>
+        <p>Yoshi Project Dossier<br>v7.6 · compiled 30 December 2026<br>DOC · YO-001</p>
       </div>
     </div>
   </section>
@@ -3386,7 +3526,7 @@ window.DossierApp = (function() {
   const SUPABASE_URL = 'https://odhvdtlhgvrpxcxsuzke.supabase.co';
   const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9kaHZkdGxoZ3ZycHhjeHN1emtlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzkxNDAyNDgsImV4cCI6MjA5NDcxNjI0OH0.b3Df-ifRyqKECA2PV0cFHTj12KK6xMzaZu_w7xN99uU';
 
-  const VERSION = 'v7.5';
+  const VERSION = 'v7.6';
   const COMPILED = '30 December 2026';
 
   /* Shared Supabase REST helper */
