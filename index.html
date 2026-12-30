@@ -1929,6 +1929,233 @@
     section.editing { outline: none !important; }
     .link-card { box-shadow: none; }
   }
+
+  /* GoWesty reference plates. Source-managed siblings of editable chapters. */
+  .reference-insert, .reference-dialog { --reference-label: #C8320A; }
+  .reference-insert {
+    margin: 4px 0 64px 60px;
+    padding-top: 22px;
+    border-top: 1px solid var(--ink);
+    scroll-margin-top: 80px;
+  }
+  .reference-heading {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 18px;
+    margin-bottom: 24px;
+  }
+  .reference-eyebrow, .reference-id, .reference-scope, .reference-index,
+  .reference-actions, .reference-credit, .reference-legend, .reference-footer {
+    font: 400 10px/1.55 var(--mono);
+    letter-spacing: .035em;
+  }
+  .reference-eyebrow {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--reference-label);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+  .reference-heading h3 {
+    font: 400 26px/1.15 var(--serif);
+    letter-spacing: -.025em;
+  }
+  .reference-heading > a {
+    font: 10px/1.6 var(--mono);
+    text-decoration: none;
+    color: var(--ink-mid);
+    padding: 8px 0;
+  }
+  .reference-heading > a::after { content: ' ↗'; color: var(--signal); }
+  .reference-insert a:focus-visible, .reference-dialog button:focus-visible,
+  .reference-dialog a:focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 5px;
+  }
+  .reference-roof {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    column-gap: 36px;
+    align-items: start;
+  }
+  .reference-stage {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: white;
+    position: relative;
+    text-decoration: none;
+    min-width: 0;
+  }
+  .reference-stage img {
+    display: block;
+    width: 100%;
+    height: 310px;
+    object-fit: contain;
+    object-position: center;
+  }
+  .reference-stage::after {
+    content: '+';
+    position: absolute;
+    right: 4px;
+    bottom: 4px;
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--rule);
+    background: white;
+    color: var(--signal);
+    font: 18px var(--mono);
+    transition: border-color .15s;
+  }
+  .reference-stage:hover::after { border-color: var(--signal); }
+  .reference-roof > .reference-plate > .reference-stage img { height: 470px; }
+  .reference-roof-aside .reference-stage img { height: 235px; }
+  .reference-roof-note {
+    padding: 0 0 20px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .reference-roof-note h4 {
+    font: 500 14px/1.4 var(--sans);
+    margin-bottom: 8px;
+  }
+  .reference-roof-note p, .reference-description, .reference-intro,
+  .reference-research-note p {
+    font: 400 12px/1.65 var(--sans);
+    color: var(--ink-mid);
+  }
+  .reference-roof-note a, .reference-research-note a {
+    color: inherit;
+    text-decoration-color: var(--signal);
+    text-underline-offset: 3px;
+  }
+  .reference-plate { margin: 0; min-width: 0; scroll-margin-top: 80px; }
+  .reference-caption { padding-top: 15px; border-top: 1px solid var(--rule); margin-top: 14px; }
+  .reference-caption-top { display: flex; gap: 12px; align-items: baseline; margin-bottom: 6px; }
+  .reference-id { color: var(--reference-label); flex: 0 0 auto; font-weight: 500; }
+  .reference-caption h4 { font: 500 14px/1.4 var(--sans); }
+  .reference-scope { display: block; color: var(--ink-mid); margin: 7px 0 0; }
+  .reference-actions { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 10px; }
+  .reference-actions a { color: var(--ink); text-decoration: none; padding: 3px 0; }
+  .reference-actions a::after { content: ' ↗'; color: var(--signal); }
+  .reference-actions a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .reference-pair { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 32px; }
+  .reference-pair .reference-plate + .reference-plate { border-left: 1px solid var(--rule); padding-left: 32px; }
+  .reference-intro { max-width: 610px; margin: -10px 0 26px; }
+  .reference-legend {
+    color: var(--ink-mid);
+    border-top: 1px solid var(--rule);
+    padding-top: 12px;
+    margin-top: 22px;
+  }
+  .reference-legend b { color: var(--ink); font-weight: 500; }
+  .reference-register .reference-pair { margin-bottom: 30px; }
+  .reference-register .reference-stage img { height: 200px; }
+  .reference-register-list { border-top: 1px solid var(--ink); }
+  .reference-register-row {
+    display: grid;
+    grid-template-columns: 58px 1fr auto;
+    align-items: baseline;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .reference-register-row > a { color: var(--ink); text-decoration: none; font: 12px/1.45 var(--sans); }
+  .reference-register-row > a:last-child { font: 10px/1.5 var(--mono); color: var(--ink-mid); }
+  .reference-register-row > a:last-child::after { content: ' ↗'; color: var(--signal); }
+  .reference-register-row > a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .reference-research-note { margin-top: 28px; border-left: 2px solid var(--signal); padding-left: 16px; }
+  .reference-research-note h4 { font: 500 12px var(--mono); margin-bottom: 8px; }
+  .reference-research-note p + p { margin-top: 7px; }
+  .reference-footer { margin-top: 25px; padding-top: 13px; border-top: 1px solid var(--rule); color: var(--ink-mid); }
+  .reference-dialog {
+    width: min(1080px, calc(100vw - 40px));
+    height: min(920px, calc(100dvh - 40px));
+    max-width: none;
+    max-height: none;
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .reference-dialog[open] { display: flex; flex-direction: column; }
+  .reference-dialog::backdrop { background: rgba(17,17,17,.68); }
+  .reference-dialog-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 17px 22px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .reference-dialog-title { font: 500 15px/1.35 var(--sans); }
+  .reference-dialog-head small { display: block; font: 10px/1.5 var(--mono); color: var(--reference-label); margin-bottom: 4px; }
+  .reference-dialog-controls { display: flex; gap: 8px; flex-shrink: 0; }
+  .reference-dialog button {
+    font: 11px var(--mono);
+    border: 1px solid var(--rule);
+    color: var(--ink);
+    background: white;
+    padding: 10px 12px;
+    cursor: pointer;
+    min-height: 40px;
+  }
+  .reference-dialog button:hover { border-color: var(--signal); }
+  .reference-dialog-stage { flex: 1; min-height: 0; overflow: auto; padding: 24px; display: grid; place-items: center; }
+  .reference-dialog-stage img { display: block; width: 100%; height: 100%; object-fit: contain; min-height: 0; }
+  .reference-dialog-stage:focus-visible { outline: 2px solid var(--signal); outline-offset: -3px; }
+  .reference-dialog-stage.is-original { display: block; }
+  .reference-dialog-stage.is-original img { width: auto; height: auto; max-width: none; max-height: none; margin: auto; }
+  .reference-dialog-foot { border-top: 1px solid var(--rule); padding: 14px 22px; display: flex; gap: 24px; align-items: start; }
+  .reference-dialog-foot p { font: 12px/1.55 var(--sans); color: var(--ink-mid); flex: 1; }
+  .reference-dialog-foot a { font: 11px/1.55 var(--mono); color: var(--reference-label); flex-shrink: 0; }
+  @media (max-width: 760px) {
+    .reference-insert { margin-left: 0; }
+    .reference-roof { gap: 24px; }
+    .reference-pair { gap: 24px; }
+    .reference-pair .reference-plate + .reference-plate { padding-left: 24px; }
+  }
+  @media (max-width: 620px) {
+    .reference-insert { margin-bottom: 46px; padding-top: 18px; }
+    .reference-heading { grid-template-columns: 1fr; gap: 7px; margin-bottom: 18px; }
+    .reference-heading h3 { font-size: 24px; }
+    .reference-heading > a { justify-self: start; padding: 4px 0; }
+    .reference-roof, .reference-pair { grid-template-columns: 1fr; gap: 30px; }
+    .reference-roof > .reference-plate > .reference-stage img { height: auto; max-height: 470px; }
+    .reference-stage img { height: auto; max-height: 470px; }
+    .reference-roof-aside .reference-stage img { height: 310px; }
+    .reference-roof-note { padding-bottom: 18px; margin-bottom: 22px; }
+    .reference-pair .reference-plate + .reference-plate { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); padding-top: 24px; }
+    .reference-caption-top { gap: 10px; }
+    .reference-caption h4 { font-size: 15px; }
+    .reference-description, .reference-intro, .reference-roof-note p, .reference-research-note p { font-size: 13px; }
+    .reference-actions { gap: 24px; margin-top: 6px; }
+    .reference-actions a { padding: 11px 0; }
+    .reference-register .reference-stage img { height: 245px; }
+    .reference-register-row { grid-template-columns: 48px 1fr auto; gap: 9px; }
+    .reference-dialog { width: calc(100vw - 16px); height: calc(100dvh - 16px); }
+    .reference-dialog-head { align-items: start; padding: 14px; gap: 12px; }
+    .reference-dialog-title { font-size: 14px; }
+    .reference-dialog-controls { gap: 5px; }
+    .reference-dialog-controls button { padding: 9px; }
+    .reference-dialog-stage { padding: 12px; }
+    .reference-dialog-foot { flex-direction: column; gap: 10px; padding: 13px 14px; }
+  }
+  @media print {
+    .reference-insert { margin: 0 0 28px; break-inside: auto; }
+    .reference-heading, .reference-plate { break-inside: avoid; }
+    .reference-stage img { height: 240px; }
+    .reference-roof > .reference-plate > .reference-stage img { height: 360px; }
+    .reference-stage::after, .reference-dialog { display: none !important; }
+    .reference-actions { display: block; }
+    .reference-actions .reference-open { display: none; }
+    .reference-actions .reference-source::after { content: ' — ' attr(href); font-size: 8px; color: #555; overflow-wrap: anywhere; }
+  }
+
 </style>
 </head>
 <body>
@@ -1946,9 +2173,9 @@
   <div class="cover-strip"></div>
 
   <div class="cover-head">
-    <div class="left">Project Dossier · v7.4</div>
+    <div class="left">Project Dossier · v7.5</div>
     <div class="center">DOC&nbsp;·&nbsp;YO&#8209;001</div>
-    <div class="right">Compiled 28 December 2026</div>
+    <div class="right">Compiled 30 December 2026</div>
   </div>
 
   <!-- watermark van behind everything -->
@@ -2015,7 +2242,7 @@
       </div>
       <div>
         <dt>Date</dt>
-        <dd>28 December 2026<br><span class="meta-sub">v7.4 · revision live</span></dd>
+        <dd>30 December 2026<br><span class="meta-sub">v7.5 · revision live</span></dd>
       </div>
     </dl>
   </div>
@@ -2082,6 +2309,39 @@
       <dl><dt>Mileage at purchase</dt><dd><span class="mono">224,132 mi</span></dd></dl>
     </div>
   </section>
+
+  <!-- Source-managed plates remain outside saved section HTML. -->
+  <aside class="reference-insert" id="reference-roof" aria-labelledby="reference-roof-title">
+    <header class="reference-heading"><div><span class="reference-eyebrow">Assembly references / 01</span><h3 id="reference-roof-title">Roof, canvas &amp; lifting hardware</h3></div><a href="#reference-register">Source register</a></header>
+    <div class="reference-roof">
+      <figure class="reference-plate" id="plate-gw-06" data-reference-id="GW-06">
+      <a class="reference-stage reference-open" href="assets/schematics/poptop-lifting-mechanism.jpg" target="_blank" rel="noopener" aria-label="Enlarge Pop-top lifting mechanism" data-plate-title="Pop-top lifting mechanism">
+        <img src="assets/schematics/poptop-lifting-mechanism.jpg" width="615" height="844" loading="lazy" decoding="async" alt="GoWesty exploded drawing of the Vanagon pop-top lifting frame, push bar, latch and fasteners, with original callout numbers.">
+      </a>
+      <figcaption class="reference-caption">
+        <div class="reference-caption-top"><span class="reference-id">GW-06</span><h4>Pop-top lifting mechanism</h4></div>
+        <p class="reference-description">The lifting frame, push bar and latch hardware, shown in their assembly relationships.</p>
+        <span class="reference-scope">Vanagon pop-top reference; compare any lift-assist retrofit.</span>
+        <div class="reference-actions"><a class="reference-open" href="assets/schematics/poptop-lifting-mechanism.jpg" target="_blank" rel="noopener" data-plate-title="Pop-top lifting mechanism">Enlarge drawing</a><a class="reference-source" href="https://gowesty.com/blogs/schematics/westfalia-lifting-mechanism" target="_blank" rel="noopener">GoWesty source</a></div>
+      </figcaption>
+    </figure>
+      <div class="reference-roof-aside">
+        <div class="reference-roof-note"><h4>Early roof attachment</h4><p>GoWesty identifies the 1980–84 tent by its stapled attachment to a wooden strip in the fiberglass roof. Match that attachment on Yoshi before choosing the tent or fixing method. <a href="https://gowesty.com/products/gowesty-pop-top-tent-early" target="_blank" rel="noopener">Early-tent fit note</a>.</p></div>
+        <figure class="reference-plate" id="plate-gw-07" data-reference-id="GW-07">
+      <a class="reference-stage reference-open" href="assets/schematics/poptop-tent-hardware.jpg" target="_blank" rel="noopener" aria-label="Enlarge Tent &amp; roof hardware" data-plate-title="Tent &amp; roof hardware">
+        <img src="assets/schematics/poptop-tent-hardware.jpg" width="573" height="825" loading="lazy" decoding="async" alt="GoWesty exploded drawing of the Westfalia roof shell, tent, attachment strips and hardware, with original callout numbers.">
+      </a>
+      <figcaption class="reference-caption">
+        <div class="reference-caption-top"><span class="reference-id">GW-07</span><h4>Tent &amp; roof hardware</h4></div>
+        <p class="reference-description">Roof shell, canvas and attachment hardware. The source also lists later tent variants.</p>
+        <span class="reference-scope">Assembly reference; no cutting dimensions.</span>
+        <div class="reference-actions"><a class="reference-open" href="assets/schematics/poptop-tent-hardware.jpg" target="_blank" rel="noopener" data-plate-title="Tent &amp; roof hardware">Enlarge drawing</a><a class="reference-source" href="https://gowesty.com/blogs/schematics/pop-top-tent-hardware" target="_blank" rel="noopener">GoWesty source</a></div>
+      </figcaption>
+    </figure>
+      </div>
+    </div>
+    <p class="reference-legend"><b>Reading the plates.</b> Black numbers belong to the source drawings. Orange GW identifiers locate references in this dossier. The drawings show component relationships; they are not to scale.</p>
+  </aside>
 </div>
 
 <!-- ============================================================
@@ -2809,6 +3069,35 @@
       <p><strong>Print setup</strong> &middot; Bambu X1 Carbon, 0.4 mm nozzle, 100% scale. The kits include unsliced 3MF plates and individual STL files. Check clearances before paint and test the hardware in the van before modifying any printed supports.</p>
     </div>
   </section>
+
+  <aside class="reference-insert" id="reference-cockpit" aria-labelledby="reference-cockpit-title">
+    <header class="reference-heading"><div><span class="reference-eyebrow">Assembly references / 02</span><h3 id="reference-cockpit-title">Cabin assemblies, custom build</h3></div><a href="#reference-register">Source register</a></header>
+    <p class="reference-intro">Seat and door assembly references provide context around the console. Matt’s four guides above remain the source for the printed assemblies and their fit checks.</p>
+    <div class="reference-pair">
+      <figure class="reference-plate" id="plate-gw-02" data-reference-id="GW-02">
+      <a class="reference-stage reference-open" href="assets/schematics/front-seat-swivel.jpg" target="_blank" rel="noopener" aria-label="Enlarge Front seat &amp; swivel base" data-plate-title="Front seat &amp; swivel base">
+        <img src="assets/schematics/front-seat-swivel.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="GoWesty exploded drawing of a Vanagon front seat, cushion, frame, tracks and circular swivel base, with original callout numbers.">
+      </a>
+      <figcaption class="reference-caption">
+        <div class="reference-caption-top"><span class="reference-id">GW-02</span><h4>Front seat &amp; swivel base</h4></div>
+        <p class="reference-description">Cushion, frame, rails and swivel hardware. Use this view when checking seat movement and access around the console.</p>
+        <span class="reference-scope">Front seat only; the rear bench is a custom assembly.</span>
+        <div class="reference-actions"><a class="reference-open" href="assets/schematics/front-seat-swivel.jpg" target="_blank" rel="noopener" data-plate-title="Front seat &amp; swivel base">Enlarge drawing</a><a class="reference-source" href="https://gowesty.com/blogs/schematics/vanagon-seat" target="_blank" rel="noopener">GoWesty source</a></div>
+      </figcaption>
+    </figure>
+      <figure class="reference-plate" id="plate-gw-01" data-reference-id="GW-01">
+      <a class="reference-stage reference-open" href="assets/schematics/front-door-panel.jpg" target="_blank" rel="noopener" aria-label="Enlarge Front-door trim &amp; fittings" data-plate-title="Front-door trim &amp; fittings">
+        <img src="assets/schematics/front-door-panel.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="GoWesty exploded drawing of the front door, moisture barrier, trim panel, map pocket, handles and clips, with original callout numbers.">
+      </a>
+      <figcaption class="reference-caption">
+        <div class="reference-caption-top"><span class="reference-id">GW-01</span><h4>Front-door trim &amp; fittings</h4></div>
+        <p class="reference-description">Door shell, moisture barrier, trim panel and fittings. A useful reference for the layers behind an interior finish.</p>
+        <span class="reference-scope">Trim reference; match Yoshi’s actual openings and fittings.</span>
+        <div class="reference-actions"><a class="reference-open" href="assets/schematics/front-door-panel.jpg" target="_blank" rel="noopener" data-plate-title="Front-door trim &amp; fittings">Enlarge drawing</a><a class="reference-source" href="https://gowesty.com/blogs/schematics/body-front-door" target="_blank" rel="noopener">GoWesty source</a></div>
+      </figcaption>
+    </figure>
+    </div>
+  </aside>
 </div>
 
 <!-- ============================================================
@@ -2902,6 +3191,35 @@
       <p>Weight matters more on a Vanagon than on a modern Sprinter. The optimized column is probably the more honest target for a T3 already weight-sensitive when new.</p>
     </div>
   </section>
+
+  <aside class="reference-insert" id="reference-envelope" aria-labelledby="reference-envelope-title">
+    <header class="reference-heading"><div><span class="reference-eyebrow">Assembly references / 03</span><h3 id="reference-envelope-title">Door movement &amp; window seals</h3></div><a href="#reference-register">Source register</a></header>
+    <p class="reference-intro">Keep the moving hardware, seal paths and service access legible when planning the surrounding trim and insulation.</p>
+    <div class="reference-pair">
+      <figure class="reference-plate" id="plate-gw-03" data-reference-id="GW-03">
+      <a class="reference-stage reference-open" href="assets/schematics/early-sliding-door.png" target="_blank" rel="noopener" aria-label="Enlarge Early sliding-door mechanism" data-plate-title="Early sliding-door mechanism">
+        <img src="assets/schematics/early-sliding-door.png" width="1617" height="2281" loading="lazy" decoding="async" alt="GoWesty full exploded drawing of the early Vanagon sliding-door mechanism, hinges, rollers and guides, with original callout numbers.">
+      </a>
+      <figcaption class="reference-caption">
+        <div class="reference-caption-top"><span class="reference-id">GW-03</span><h4>Early sliding-door mechanism</h4></div>
+        <p class="reference-description">Hinge, roller and guide relationships for the early door family. Confirm the hardware still fitted to Yoshi.</p>
+        <span class="reference-scope">Early assembly reference; separate from the later door plate.</span>
+        <div class="reference-actions"><a class="reference-open" href="assets/schematics/early-sliding-door.png" target="_blank" rel="noopener" data-plate-title="Early sliding-door mechanism">Enlarge drawing</a><a class="reference-source" href="https://gowesty.com/blogs/schematics/sliding-door-hinge-roller-bearings-early" target="_blank" rel="noopener">GoWesty source</a></div>
+      </figcaption>
+    </figure>
+      <figure class="reference-plate" id="plate-gw-04" data-reference-id="GW-04">
+      <a class="reference-stage reference-open" href="assets/schematics/sliding-window.jpg" target="_blank" rel="noopener" aria-label="Enlarge Sliding window" data-plate-title="Sliding window">
+        <img src="assets/schematics/sliding-window.jpg" width="810" height="760" loading="lazy" decoding="async" alt="GoWesty exploded drawing of the Vanagon sliding window, outer seal, frame, latch components and screen, with original callout numbers.">
+      </a>
+      <figcaption class="reference-caption">
+        <div class="reference-caption-top"><span class="reference-id">GW-04</span><h4>Sliding window</h4></div>
+        <p class="reference-description">Frame, guides, latch and screen. Seal selection depends on the side of the van and sliding-door generation.</p>
+        <span class="reference-scope">Window assembly reference; verify side and seal variant.</span>
+        <div class="reference-actions"><a class="reference-open" href="assets/schematics/sliding-window.jpg" target="_blank" rel="noopener" data-plate-title="Sliding window">Enlarge drawing</a><a class="reference-source" href="https://gowesty.com/blogs/schematics/sliding-window" target="_blank" rel="noopener">GoWesty source</a></div>
+      </figcaption>
+    </figure>
+    </div>
+  </aside>
 </div>
 
 <!-- ============================================================
@@ -3014,10 +3332,42 @@
       </div>
       <div>
         <h5>Document</h5>
-        <p>Yoshi Project Dossier<br>v7.4 · compiled 28 December 2026<br>DOC · YO-001</p>
+        <p>Yoshi Project Dossier<br>v7.5 · compiled 30 December 2026<br>DOC · YO-001</p>
       </div>
     </div>
   </section>
+
+  <aside class="reference-insert reference-register" id="reference-register" aria-labelledby="reference-register-title">
+    <header class="reference-heading"><div><span class="reference-eyebrow">GoWesty / source register</span><h3 id="reference-register-title">Camper details &amp; source drawings</h3></div><a href="https://gowesty.com/blogs/schematics/tagged/vanagon" target="_blank" rel="noopener">Schematic index</a></header>
+    <p class="reference-intro">Two additional camper references, retained here until the corresponding installation is documented in Yoshi.</p>
+    <div class="reference-pair">
+      <figure class="reference-plate" id="plate-gw-05" data-reference-id="GW-05">
+      <a class="reference-stage reference-open" href="assets/schematics/westfalia-water-system.jpg" target="_blank" rel="noopener" aria-label="Enlarge Water tank &amp; hook-up box" data-plate-title="Water tank &amp; hook-up box">
+        <img src="assets/schematics/westfalia-water-system.jpg" width="626" height="782" loading="lazy" decoding="async" alt="GoWesty drawing of the Westfalia fresh-water tank, pump, hoses and external hook-up box, with original callout numbers.">
+      </a>
+      <figcaption class="reference-caption">
+        <div class="reference-caption-top"><span class="reference-id">GW-05</span><h4>Water tank &amp; hook-up box</h4></div>
+        <p class="reference-description">Westfalia tank, hose and filler relationships. The source links pump variants; verify Yoshi’s installed pump and routing before planning access.</p>
+        <span class="reference-scope">Camper reference; confirm the installed tank and pump.</span>
+        <div class="reference-actions"><a class="reference-open" href="assets/schematics/westfalia-water-system.jpg" target="_blank" rel="noopener" data-plate-title="Water tank &amp; hook-up box">Enlarge drawing</a><a class="reference-source" href="https://gowesty.com/blogs/schematics/water-storage-tank-and-hook-up-box-westfalia" target="_blank" rel="noopener">GoWesty source</a></div>
+      </figcaption>
+    </figure>
+      <figure class="reference-plate" id="plate-gw-08" data-reference-id="GW-08">
+      <a class="reference-stage reference-open" href="assets/schematics/westfalia-skylight.jpg" target="_blank" rel="noopener" aria-label="Enlarge Skylight" data-plate-title="Skylight">
+        <img src="assets/schematics/westfalia-skylight.jpg" width="663" height="750" loading="lazy" decoding="async" alt="GoWesty exploded drawing of the Westfalia skylight lens, frame, hinges, opening mechanism and interior screen, with original callout numbers.">
+      </a>
+      <figcaption class="reference-caption">
+        <div class="reference-caption-top"><span class="reference-id">GW-08</span><h4>Skylight</h4></div>
+        <p class="reference-description">Lens, hinges and opening mechanism. Match the skylight hardware to the van’s current roof equipment.</p>
+        <span class="reference-scope">Roof reference; original equipment not yet confirmed.</span>
+        <div class="reference-actions"><a class="reference-open" href="assets/schematics/westfalia-skylight.jpg" target="_blank" rel="noopener" data-plate-title="Skylight">Enlarge drawing</a><a class="reference-source" href="https://gowesty.com/blogs/schematics/westfalia-skylight" target="_blank" rel="noopener">GoWesty source</a></div>
+      </figcaption>
+    </figure>
+    </div>
+    <div class="reference-register-list" aria-label="GoWesty source drawings"><div class="reference-register-row"><span class="reference-id">GW-01</span><a href="#plate-gw-01">Front-door trim &amp; fittings</a><a href="https://gowesty.com/blogs/schematics/body-front-door" target="_blank" rel="noopener" aria-label="GoWesty source for Front-door trim &amp; fittings">Source</a></div><div class="reference-register-row"><span class="reference-id">GW-02</span><a href="#plate-gw-02">Front seat &amp; swivel base</a><a href="https://gowesty.com/blogs/schematics/vanagon-seat" target="_blank" rel="noopener" aria-label="GoWesty source for Front seat &amp; swivel base">Source</a></div><div class="reference-register-row"><span class="reference-id">GW-03</span><a href="#plate-gw-03">Early sliding-door mechanism</a><a href="https://gowesty.com/blogs/schematics/sliding-door-hinge-roller-bearings-early" target="_blank" rel="noopener" aria-label="GoWesty source for Early sliding-door mechanism">Source</a></div><div class="reference-register-row"><span class="reference-id">GW-04</span><a href="#plate-gw-04">Sliding window</a><a href="https://gowesty.com/blogs/schematics/sliding-window" target="_blank" rel="noopener" aria-label="GoWesty source for Sliding window">Source</a></div><div class="reference-register-row"><span class="reference-id">GW-05</span><a href="#plate-gw-05">Westfalia water system</a><a href="https://gowesty.com/blogs/schematics/water-storage-tank-and-hook-up-box-westfalia" target="_blank" rel="noopener" aria-label="GoWesty source for Westfalia water system">Source</a></div><div class="reference-register-row"><span class="reference-id">GW-06</span><a href="#plate-gw-06">Pop-top lifting mechanism</a><a href="https://gowesty.com/blogs/schematics/westfalia-lifting-mechanism" target="_blank" rel="noopener" aria-label="GoWesty source for Pop-top lifting mechanism">Source</a></div><div class="reference-register-row"><span class="reference-id">GW-07</span><a href="#plate-gw-07">Tent &amp; roof hardware</a><a href="https://gowesty.com/blogs/schematics/pop-top-tent-hardware" target="_blank" rel="noopener" aria-label="GoWesty source for Tent &amp; roof hardware">Source</a></div><div class="reference-register-row"><span class="reference-id">GW-08</span><a href="#plate-gw-08">Skylight</a><a href="https://gowesty.com/blogs/schematics/westfalia-skylight" target="_blank" rel="noopener" aria-label="GoWesty source for Skylight">Source</a></div></div>
+    <div class="reference-research-note"><h4>Fitment notes</h4><p>These GoWesty drawings show assembly relationships. Yoshi’s EJ22 conversion, custom rear bench and printed console are documented separately. No stock engine or factory rear-bench plate is used to describe those builds.</p><p>The existing identity and drivetrain entries disagree about Yoshi’s original engine. Confirm that history from vehicle records before selecting engine-specific references. The manual-shifter plate is also held until the installed linkage generation is identified.</p></div>
+    <p class="reference-footer">Drawings reproduced from GoWesty, with source linework and numbering retained. Reference selection checked 30 December 2026. Original source links accompany every plate.</p>
+  </aside>
 </div>
 
 <!-- ============================================================
@@ -3036,8 +3386,8 @@ window.DossierApp = (function() {
   const SUPABASE_URL = 'https://odhvdtlhgvrpxcxsuzke.supabase.co';
   const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9kaHZkdGxoZ3ZycHhjeHN1emtlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzkxNDAyNDgsImV4cCI6MjA5NDcxNjI0OH0.b3Df-ifRyqKECA2PV0cFHTj12KK6xMzaZu_w7xN99uU';
 
-  const VERSION = 'v7.4';
-  const COMPILED = '28 December 2026';
+  const VERSION = 'v7.5';
+  const COMPILED = '30 December 2026';
 
   /* Shared Supabase REST helper */
   function sb(path, opts) {
@@ -4991,6 +5341,63 @@ document.addEventListener('click', function(e) {
   }
 
   loadSections();
+})();
+</script>
+
+
+<!-- The viewer is read-only and independent of section editing. -->
+<dialog class="reference-dialog" id="schematic-viewer" aria-labelledby="schematic-title" aria-describedby="schematic-description">
+  <div class="reference-dialog-head">
+    <div><small id="schematic-label">GoWesty reference</small><h2 class="reference-dialog-title" id="schematic-title">Assembly drawing</h2></div>
+    <div class="reference-dialog-controls"><button type="button" id="schematic-size" aria-pressed="false">100%</button><button type="button" id="schematic-close" autofocus aria-label="Close schematic">Close</button></div>
+  </div>
+  <div class="reference-dialog-stage" id="schematic-stage" tabindex="0" role="region" aria-label="Schematic image; use arrow keys to pan at 100 percent"><img id="schematic-image" alt=""></div>
+  <div class="reference-dialog-foot"><p id="schematic-description"></p><a id="schematic-source" href="https://gowesty.com/blogs/schematics/tagged/vanagon" target="_blank" rel="noopener">GoWesty source ↗</a></div>
+</dialog>
+<script>
+(function () {
+  const dialog = document.getElementById('schematic-viewer');
+  if (!dialog || typeof dialog.showModal !== 'function') return;
+  const stage = document.getElementById('schematic-stage');
+  const image = document.getElementById('schematic-image');
+  const size = document.getElementById('schematic-size');
+  let previousOverflow = '';
+  document.addEventListener('click', function (event) {
+    const link = event.target.closest && event.target.closest('a.reference-open');
+    if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const plate = link.closest('.reference-plate');
+    if (!plate) return;
+    event.preventDefault();
+    const sourceImage = plate.querySelector('img');
+    document.getElementById('schematic-title').textContent = plate.querySelector('h4').textContent;
+    document.getElementById('schematic-label').textContent = plate.dataset.referenceId + ' / GoWesty assembly reference';
+    document.getElementById('schematic-description').textContent = plate.querySelector('.reference-description').textContent + ' ' + plate.querySelector('.reference-scope').textContent;
+    document.getElementById('schematic-source').href = plate.querySelector('.reference-source').href;
+    image.src = link.href;
+    image.alt = sourceImage.alt;
+    stage.classList.remove('is-original');
+    size.textContent = '100%';
+    size.setAttribute('aria-pressed', 'false');
+    previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    dialog.showModal();
+  });
+  size.addEventListener('click', function () {
+    const original = stage.classList.toggle('is-original');
+    size.textContent = original ? 'Fit' : '100%';
+    size.setAttribute('aria-pressed', String(original));
+  });
+  document.getElementById('schematic-close').addEventListener('click', function () { dialog.close(); });
+  dialog.addEventListener('click', function (event) {
+    if (event.target !== dialog) return;
+    const r = dialog.getBoundingClientRect();
+    if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
+  });
+  // Keep the editor’s document-level Escape handler from canceling unsaved work.
+  dialog.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') event.stopPropagation();
+  });
+  dialog.addEventListener('close', function () { document.body.style.overflow = previousOverflow; });
 })();
 </script>
 
