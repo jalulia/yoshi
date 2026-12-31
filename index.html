@@ -1763,6 +1763,8 @@
   .build-nav a { padding: 6px 0; }
   .build-nav a:is(:hover, :focus-visible), .build-part p a:hover { color: var(--signal); }
   .build-part h3 span { white-space: nowrap; }
+  #build-02g, #part-02G { display: block; scroll-margin-top: 96px; }
+  yoshi-assembly { display: block; margin: 22px 0 24px; }
   .build-archive { margin-top: 16px; }
   @media screen and (max-width: 760px) { .build-nav { margin-left: 0; } }
   @media print { .build-nav { display: none; } }
@@ -2192,7 +2194,7 @@
   <div class="cover-strip"></div>
 
   <div class="cover-head">
-    <div class="left">Project Dossier · v7.6</div>
+    <div class="left">Project Dossier · v7.7</div>
     <div class="center">DOC&nbsp;·&nbsp;YO&#8209;001</div>
     <div class="right">Compiled 30 December 2026</div>
   </div>
@@ -2261,7 +2263,7 @@
       </div>
       <div>
         <dt>Date</dt>
-        <dd>30 December 2026<br><span class="meta-sub">v7.6 · revision live</span></dd>
+        <dd>30 December 2026<br><span class="meta-sub">v7.7 · revision live</span></dd>
       </div>
     </dl>
   </div>
@@ -3014,16 +3016,21 @@
     </div>
 
     <div class="prose">
-      <p class="lead">From the display down to the shifter, the new console follows the lines of Yoshi&rsquo;s steel dash. Start with the fit checks before printing a full assembly.</p>
+      <p class="lead">Select a piece in the van to update its build status or open its workshop guide. Use the detail views for small parts and hidden hardware.</p>
     </div>
 
-    <nav class="build-nav" aria-label="Workshop guides">
+    <yoshi-assembly contenteditable="false"></yoshi-assembly>
+
+    <nav class="build-nav" aria-label="Workshop guides" data-build-revision="7.7">
       <a href="#build-14h">Display</a>
+      <a href="#build-05">Speakers</a>
       <a href="#build-01g-c">Controls</a>
       <a href="#build-01f">Audio</a>
       <a href="#build-02k1">Tape rack</a>
       <a href="#build-03b">Access panel</a>
+      <a href="#build-02h">Shifter</a>
       <a href="#build-02l1">Under the flap</a>
+      <a href="#build-cupholder">Cupholders</a>
       <a href="#build-02d">Earlier designs</a>
     </nav>
 
@@ -3057,6 +3064,23 @@
           <li><a href="buildout/14G/Yoshi-14G-isolated-feet.step" download>Mounts <small>STEP</small></a></li>
           <li><a href="buildout/14G/Yoshi-14G-bushing.png" download>Bushing detail <small>PNG</small></a></li>
           <li><a href="buildout/14G/Yoshi-14G-fit-study.step" download>14G fit study <small>STEP</small></a></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="build-part" id="build-05" aria-labelledby="part-05">
+      <a class="build-view" href="buildout/05/Yoshi-05-corners.png" target="_blank" rel="noopener">
+        <img src="buildout/05/Yoshi-05-corners.png" width="1600" height="1450" loading="lazy" alt="Recessed circular grilles in the driver and passenger dash corners">
+      </a>
+      <div>
+        <h3 class="sub-name" id="part-05"><span>05</span> Dash corner speakers</h3>
+        <p>The two shrouds aim inward above the original vent openings. A hooked bezel and two hidden screws hold each Kicker 47KSC2704. The round grille snaps into the recess. Try the ring and release key first. <strong>Bench prototypes.</strong> Check vent fit, airflow and retention while parked. Remove the test pieces before driving.</p>
+        <a class="build-guide" href="buildout/05/Yoshi-05-assembly.png" target="_blank" rel="noopener">See the hidden mounts <small>PNG</small> <span aria-hidden="true">↗</span></a>
+        <ul class="build-files" aria-label="05 downloads">
+          <li><a href="buildout/05/Yoshi-05-Fit-check.zip" download>Fit checks <small>ZIP</small></a></li>
+          <li><a href="buildout/05/Yoshi-05-CAD.zip" download>CAD + prints <small>ZIP</small></a></li>
+          <li><a href="buildout/05/Yoshi-05-hardware.png" target="_blank" rel="noopener">Bench assembly <small>PNG</small></a></li>
+          <li><a href="buildout/05/Yoshi-05-release.png" target="_blank" rel="noopener">Grille release <small>PNG</small></a></li>
         </ul>
       </div>
     </article>
@@ -3127,6 +3151,7 @@
           <li><a href="buildout/02K1/Yoshi-02K1-aligned-three-bay-test.3mf" download>Three-bay test <small>3MF</small></a></li>
           <li><a href="buildout/02K1/Yoshi-02K1-aligned-kit.zip" download>Frame + rack kit <small>ZIP</small></a></li>
           <li><a href="buildout/02K1/Yoshi-02K-frame.3mf" download>Frame <small>3MF</small></a></li>
+          <li><a href="buildout/02K1/Yoshi-02K-frame-only-STLs.zip" download>Frame STLs <small>ZIP</small></a></li>
           <li><a href="buildout/02K1/Yoshi-02K1-aligned-rack.3mf" download>Rack <small>3MF</small></a></li>
           <li><a href="buildout/02K1/Yoshi-02K1-aligned-rail-insert.step" download>Insert <small>STEP</small></a></li>
         </ul>
@@ -3150,6 +3175,23 @@
       </div>
     </article>
 
+    <article class="build-part" id="build-02h" aria-labelledby="part-02H">
+      <a class="build-view" href="buildout/02H/Yoshi-02H-view.png" target="_blank" rel="noopener">
+        <span id="build-02g"></span><span id="part-02G"></span><img src="buildout/02H/Yoshi-02H-view.png" width="1250" height="1080" loading="lazy" alt="One rounded rectangular opening beside the shift legend, with the shallow tray below">
+      </a>
+      <div>
+        <h3 class="sub-name" id="part-02H"><span>02H</span> Rounded rectangle shifter plate</h3>
+        <p>A single rounded rectangle gives the lever room to move across neutral. The shift pattern stays on the ivory-lettered badge at left. Try the travel gauge with the engine off, checking third, fourth and push-down reverse before printing the full plate.</p>
+        <a class="build-guide" href="buildout/02H/Yoshi-02H-top.png" target="_blank" rel="noopener">View the plate from above <small>PNG</small> <span aria-hidden="true">↗</span></a>
+        <ul class="build-files" aria-label="02H downloads">
+          <li><a href="buildout/02H/Yoshi-02H-travel-gauge.3mf" download>Travel gauge <small>3MF</small></a></li>
+          <li><a href="buildout/02H/Yoshi-02H-X1C-rounded-shifter.zip" download>Print kit <small>ZIP</small></a></li>
+          <li><a href="buildout/02H/Yoshi-02H-shifter-plate.3mf" download>Plate <small>3MF</small></a></li>
+          <li><a href="buildout/02H/Yoshi-02H-shifter-plate.step" download>Plate CAD <small>STEP</small></a></li>
+        </ul>
+      </div>
+    </article>
+
     <article class="build-part" id="build-02l1" aria-labelledby="part-02L1">
       <a class="build-view" href="buildout/02L1/Yoshi-02L1-loaded.png" target="_blank" rel="noopener">
         <img src="buildout/02L1/Yoshi-02L1-loaded.png" width="1600" height="960" loading="lazy" alt="Storage reservoir with one cased phone and the separate small-items pocket">
@@ -3168,8 +3210,24 @@
       </div>
     </article>
 
+    <article class="build-part" id="build-cupholder" aria-labelledby="part-Cupholder">
+      <a class="build-view" href="buildout/Cupholder/Yoshi-Cupholder-Cradle.png" target="_blank" rel="noopener">
+        <img src="buildout/Cupholder/Yoshi-Cupholder-Cradle.png" width="1600" height="955" loading="lazy" alt="Eight-rib support ring and its fit around a stepped cupholder">
+      </a>
+      <div>
+        <h3 class="sub-name" id="part-Cupholder"><span>DASH 3</span> Wraparound cupholder cradle</h3>
+        <p>The ledge supports the separate bottom disc and leaves the 10 mm drain clear. Eight ribs carry the load to welds on the intact wall. Try the 73.2 mm ring first, then 73.4 mm if it binds. Check the extra 4 mm underneath and test the welds on the bench before carrying a full drink.</p>
+        <a class="build-guide" href="buildout/Cupholder/Yoshi-Cupholder-Section.png" target="_blank" rel="noopener">See the weld and disc section <small>PNG</small> <span aria-hidden="true">↗</span></a>
+        <ul class="build-files" aria-label="DASH 3 downloads">
+          <li><a href="buildout/Cupholder/Yoshi-Test-Ring-73.2mm.stl" download>First fit ring <small>STL</small></a></li>
+          <li><a href="buildout/Cupholder/Yoshi-Cupholder-Print.zip" download>Print kit <small>ZIP</small></a></li>
+          <li><a href="buildout/Cupholder/Yoshi-Cupholder-CAD.zip" download>Cradle CAD <small>ZIP</small></a></li>
+        </ul>
+      </div>
+    </article>
+
     <div class="prose build-note build-archive">
-      <p><strong>Earlier designs</strong> &middot; Original files and fit notes for comparison.</p>
+      <p><strong>Earlier designs</strong> &middot; Original storage files and fit notes for comparison.</p>
     </div>
 
     <article class="build-part" id="build-02d" aria-labelledby="part-02D">
@@ -3185,22 +3243,6 @@
           <li><a href="buildout/02D/Yoshi-02D-X1C-storage.zip" download>Print kit <small>ZIP</small></a></li>
           <li><a href="buildout/02D/Yoshi-02D-storage.f3d" download>Fusion <small>F3D</small></a></li>
           <li><a href="buildout/02D/Yoshi-02D-insert-test.3mf" download>Insert test <small>3MF</small></a></li>
-        </ul>
-      </div>
-    </article>
-
-    <article class="build-part" id="build-02g" aria-labelledby="part-02G">
-      <a class="build-view" href="buildout/02G/02G.webp" target="_blank" rel="noopener">
-        <img src="buildout/02G/02G.webp" width="1280" height="884" loading="lazy" alt="Contoured H-pattern plate with an ivory shift legend and recessed tray">
-      </a>
-      <div>
-        <h3 class="sub-name" id="part-02G"><span>02G</span> H-pattern shifter plate</h3>
-        <p><strong>Fit issue in third and fourth.</strong> The shaft touched the inner shoulders of this gauge during the test in Yoshi. Keep this version for reference only. The H-shaped cutout needs more clearance.</p>
-        <a class="build-guide" href="buildout/02G/Yoshi-02G-workshop-guide.pdf" target="_blank" rel="noopener">Open 02G guide <small>PDF &middot; 3 pages</small> <span aria-hidden="true">↗</span></a>
-        <ul class="build-files" aria-label="02G downloads">
-          <li><a href="buildout/02G/Yoshi-02G-H-travel-gauge.3mf" download>Travel gauge <small>3MF</small></a></li>
-          <li><a href="buildout/02G/Yoshi-02G-X1C-H-shifter.zip" download>Print kit <small>ZIP</small></a></li>
-          <li><a href="buildout/02G/Yoshi-02G-H-shifter.f3d" download>Fusion <small>F3D</small></a></li>
         </ul>
       </div>
     </article>
@@ -3472,7 +3514,7 @@
       </div>
       <div>
         <h5>Document</h5>
-        <p>Yoshi Project Dossier<br>v7.6 · compiled 30 December 2026<br>DOC · YO-001</p>
+        <p>Yoshi Project Dossier<br>v7.7 · compiled 30 December 2026<br>DOC · YO-001</p>
       </div>
     </div>
   </section>
@@ -3526,7 +3568,7 @@ window.DossierApp = (function() {
   const SUPABASE_URL = 'https://odhvdtlhgvrpxcxsuzke.supabase.co';
   const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9kaHZkdGxoZ3ZycHhjeHN1emtlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzkxNDAyNDgsImV4cCI6MjA5NDcxNjI0OH0.b3Df-ifRyqKECA2PV0cFHTj12KK6xMzaZu_w7xN99uU';
 
-  const VERSION = 'v7.6';
+  const VERSION = 'v7.7';
   const COMPILED = '30 December 2026';
 
   /* Shared Supabase REST helper */
@@ -4693,6 +4735,7 @@ document.addEventListener('click', function(e) {
     // Collect block-level children (skip the section-head)
     const blocks = Array.from(sec.children).filter(child =>
       !child.classList.contains('section-head') &&
+      !child.matches('yoshi-assembly') &&
       !child.classList.contains('add-point') &&
       !child.classList.contains('colophon')
     );
@@ -5442,10 +5485,41 @@ document.addEventListener('click', function(e) {
   };
   document.querySelectorAll('section.section').forEach(wireSection);
 
+  // Upgrade the catalog in old saves. Keep the saved heading, personal notes
+  // and extra blocks. Subsequent edits carry the current revision on the nav.
+  function restoreWorkshop(sec, saved) {
+    saved.querySelectorAll('yoshi-assembly').forEach(el => el.remove());
+    if (!saved.querySelector('[data-build-revision="7.7"]')) {
+      const lead = saved.querySelector('.lead');
+      if (lead?.textContent.startsWith('From the cassette drawer to the shifter,') ||
+          lead?.textContent.startsWith('From the display down to the shifter,')) {
+        lead.textContent = sec.querySelector('.lead').textContent;
+      }
+      const marker = document.createComment('Workshop');
+      const first = saved.querySelector('.build-nav, .build-part, .build-note');
+      if (first) first.before(marker);
+      else saved.append(marker);
+      saved.querySelectorAll('.build-nav, .build-archive, article#build-02g').forEach(el => el.remove());
+      sec.querySelectorAll('.build-nav, .build-part, .build-archive').forEach(item => {
+        const previous = item.id && saved.querySelector('#' + item.id);
+        const needsUpdate = item.id === 'build-02k1' || item.id === 'build-02d' ||
+          (item.id === 'build-01e' && previous && !previous.querySelector('[href="#build-01f"]'));
+        if (previous && needsUpdate) previous.remove();
+        marker.before(previous && !needsUpdate ? previous : item.cloneNode(true));
+      });
+      marker.remove();
+    }
+    const anchor = saved.querySelector('.build-nav, .build-part');
+    const map = document.createElement('yoshi-assembly');
+    map.setAttribute('contenteditable', 'false');
+    if (anchor) anchor.before(map);
+    else saved.append(map);
+  }
+
   /* ── Load saved content from Supabase, then re-wire ── */
   async function loadSections() {
     try {
-      const res = await fetch(URL+'/rest/v1/section_content?select=id,html', {headers:{'apikey':KEY}});
+      const res = await fetch(URL+'/rest/v1/section_content?select=id,html&id=not.like.yoshi-part-*', {headers:{'apikey':KEY}});
       if (!res.ok) return;
       const rows = await res.json();
       rows.forEach(row => {
@@ -5455,6 +5529,7 @@ document.addEventListener('click', function(e) {
           const temp = document.createElement('div');
           temp.innerHTML = row.html;
           temp.querySelectorAll('.section-edit-btn, .add-point, .table-controls, .svg-edit-hint, .block-delete').forEach(el => el.remove());
+          if (row.id === 'sec-buildout') restoreWorkshop(sec, temp);
           // Saved headers predate changes to the order of the printed sections.
           const currentNum = sec.querySelector('.section-num');
           const savedNum = temp.querySelector('.section-num');
@@ -5541,5 +5616,6 @@ document.addEventListener('click', function(e) {
 })();
 </script>
 
+<script src="buildout/assembly.js?v=7.7"></script>
 </body>
 </html>

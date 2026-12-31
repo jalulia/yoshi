@@ -14,6 +14,15 @@
 
 ---
 
+## v7.7 — 30 December 2026
+
+- The § 06 assembly drawing links the dash, speakers, center stack, service hardware and console to the workshop catalog. Use the part menu for the smallest pieces. The drawing is schematic. Use the CAD and gauges for dimensions.
+- Each part has one shared row in the existing Supabase table, `section_content`. Its key begins with `yoshi-part-` and its html field holds one plain status label. Keep part keys stable across artwork changes. A replacement design gets a new key. The section editor excludes these rows. Anyone with the link can change a status.
+- Saved copies from earlier releases now receive the current workshop catalog. The new 02H plate and travel gauge have one rounded rectangle opening. The old shifter anchors lead to 02H. Keep historical files available for direct links.
+- Added 05 speaker fit checks, hidden fasteners and grille release, the Dash 3 stepped cupholder support and its sizing rings, and standalone STLs for the 02K frame. The speaker retention and cupholder welds still need physical tests.
+
+---
+
 ## v7.6 — 30 December 2026
 
 - Expanded § 06 to ten workshop entries. Keep the original article IDs and direct downloads available for existing links. The 02D inserts and 02G H-pattern gauge are earlier designs. The gauge contacted the shifter in third and fourth.

@@ -6,4 +6,6 @@
 *.webp binary
 *.png binary
 *.step binary
+*.stl binary
+*.js text eol=lf
 *.svg text eol=lf
