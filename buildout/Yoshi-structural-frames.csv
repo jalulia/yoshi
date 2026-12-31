@@ -1,0 +1,92 @@
+﻿Section,Piece or set,Workshop,Scope,Map key
+Display and top support,Top controls support · 14H drill study,14H,Fit study,support
+Display and top support,Display hood,14H,Fit study,hood-14h
+Display and top support,CRT bezel,14H,Fit study,bezel-14h
+Display and top support,Left vent clamp shoe,14H,Fit study,shoe-l
+Display and top support,Right vent clamp shoe,14H,Fit study,shoe-r
+Display and top support,Isolated CRT bridge frame,14G,Fit study,carrier-14g
+Display and top support,Left CRT receiver channel,14G,Fit study,receiver-l
+Display and top support,Right CRT receiver channel,14G,Fit study,receiver-r
+Display and top support,Left CRT adapter web,14G,Fit study,web-l
+Display and top support,Right CRT adapter web,14G,Fit study,web-r
+Display and top support,Left CRT short return,14G,Fit study,return-l
+Display and top support,Right CRT short return,14G,Fit study,return-r
+Display and top support,Isolated post stations × 4,14G,Fit study,posts-14g
+Upper controls · full size,Upper controls · layout,01G-C,Build list,controls-01gc
+Upper controls · full size,D1 full faceplate with posts,01G-D,Rear access required,fascia-d
+Upper controls · full size,D2 mechanical board template,01G-D,Rear access required,board-d
+Upper controls · full size,D3 toe clamps × 8,01G-D,Rear access required,clamps-d
+Upper controls · test pieces only,E1 support sample,01G-E,Bench trial only,sample-e
+Upper controls · test pieces only,E2 faceplate sample,01G-E,Bench trial only,strip-e
+Upper controls · test pieces only,E3 upper flex clip,01G-E,Bench trial only,clip-t
+Upper controls · test pieces only,E4 lower flex clip,01G-E,Bench trial only,clip-b
+Audio and drawer,Audio fascia,01E,Build list,audio-01e
+Audio and drawer,Cassette drawer,01E,Build list,drawer-01e
+Audio and drawer,R1 drawer beam,01E,Build list,beam-r1
+Audio and drawer,Left drawer runner,01E,Build list,runner-l
+Audio and drawer,Right drawer runner,01E,Build list,runner-r
+Audio and drawer,Left slotted drawer guide,01E,Build list,guide-l
+Audio and drawer,Right slotted drawer guide,01E,Build list,guide-r
+Audio and drawer,Front guide tie,01E,Build list,guide-tie
+Audio and drawer,Drawer bar hanger,01E,Build list,hanger
+Audio and drawer,Twin spring carrier,01E,Build list,spring-carrier
+Audio and drawer,Audio fascia clamps × 4,01E,Build list,audio-clamps
+Audio and drawer,Left drawer shoulder stop,01E,Build list,stop-l
+Audio and drawer,Right drawer shoulder stop,01E,Build list,stop-r
+Audio and drawer,Left rear anti-lift,01E,Build list,anti-l
+Audio and drawer,Right rear anti-lift,01E,Build list,anti-r
+Tape frame and insert,Left 02K tape frame,02K1,Build list,frame-l
+Tape frame and insert,Right 02K tape frame,02K1,Build list,frame-r
+Tape frame and insert,Upper frame splice,02K1,Build list,splice-top
+Tape frame and insert,Lower frame splice,02K1,Build list,splice-base
+Tape frame and insert,Left 02D frame hook,02K1,Build list,hook-l
+Tape frame and insert,Right 02D frame hook,02K1,Build list,hook-r
+Tape frame and insert,Eight-case rack,02K1,Build list,rack-02k1
+Tape frame and insert,Left rack top riser,02K1,Build list,riser-l
+Tape frame and insert,Right rack top riser,02K1,Build list,riser-r
+"Heater, wings and access",Left heater support,FRAMES,Build list,heater-l
+"Heater, wings and access",Right heater support,FRAMES,Build list,heater-r
+"Heater, wings and access",Driver side wing,03B,Build list,wing-l
+"Heater, wings and access",Passenger side wing,03B,Build list,wing-r
+"Heater, wings and access",Fixed sill and surround,03B,Build list,surround-03b
+"Heater, wings and access",Left T3 guide plate,03B,Build list,backing-l
+"Heater, wings and access",Right T3 guide plate,03B,Build list,backing-r
+"Heater, wings and access",Left T3 cover slider,03B,Build list,slider-l
+"Heater, wings and access",Right T3 cover slider,03B,Build list,slider-r
+"Heater, wings and access",Lift-out cover,03B,Build list,cover-03b
+Console and storage,½″ plywood open box,FRAMES,Vehicle reference,box-ply
+Console and storage,Console base,02H,Build list,console-base
+Console and storage,Front console top plate,02H,Build list,top
+Console and storage,Base enclosure,FRAMES,Build list,enclosure
+Console and storage,Storage flap,02L1,Build list,flap
+Console and storage,Scalloped locating frame,02H,Build list,seat-02h
+Console and storage,Rounded shifter plate,02H,Build list,plate-02h
+Console and storage,Left plate clamp,02H,Build list,clamp-l
+Console and storage,Right plate clamp,02H,Build list,clamp-r
+Console and storage,Left bin cleat,02L1,Build list,cleat-l
+Console and storage,Right bin cleat,02L1,Build list,cleat-r
+Console and storage,Under-flap bin,02L1,Build list,bin-02l1
+Console and storage,Phone cradle,02L1,Build list,phone-02l1
+Console and storage,Left wraparound cradle,CUPHOLDER,Build list,cradle-l
+Console and storage,Right wraparound cradle,CUPHOLDER,Build list,cradle-r
+03C R1 · NUC carrier,P1 fixed NUC frame,03C-R1,Fit study,p1
+03C R1 · NUC carrier,P2 cable comb cap,03C-R1,Fit study,p2
+03C R1 · NUC carrier,P3 lift-out crossbar,03C-R1,Fit study,p3
+03C R1 · NUC carrier,Left A fixed steel strip,03C-R1,Fit study,steel-a-l
+03C R1 · NUC carrier,Right A fixed steel strip,03C-R1,Fit study,steel-a-r
+03C R1 · NUC carrier,Left B removable steel strip,03C-R1,Fit study,steel-b-l
+03C R1 · NUC carrier,Right B removable steel strip,03C-R1,Fit study,steel-b-r
+03C R2 · foundation,D2 sleeved rear top plate,03C-R2,Fit study,deck-d2
+03C R2 · foundation,S1 formed steel saddle,03C-R2,Fit study,s1
+03C R2 · foundation,Left P4 upright,03C-R2,Fit study,p4-l
+03C R2 · foundation,Right P4 upright,03C-R2,Fit study,p4-r
+03C R2 · foundation,Compression sleeves × 12,03C-R2,Fit study,sleeves
+Speaker mounts,Driver speaker shroud,05,Build list,shell-l
+Speaker mounts,Passenger speaker shroud,05,Build list,shell-r
+Speaker mounts,Driver speaker bezel,05,Build list,ring-l
+Speaker mounts,Passenger speaker bezel,05,Build list,ring-r
+Speaker mounts,Driver left vent clip,05,Build list,clip1-l
+Speaker mounts,Driver right vent clip,05,Build list,clip2-l
+Speaker mounts,Passenger left vent clip,05,Build list,clip1-r
+Speaker mounts,Passenger right vent clip,05,Build list,clip2-r
+Console and storage,Original printed rear top plate,03C-R2,Retained original • D2 replaces this in the model,

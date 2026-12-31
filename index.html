@@ -1779,6 +1779,13 @@
     scroll-margin-top: 72px;
     break-inside: avoid;
   }
+  #build-frames { align-items: start; }
+  #build-frames .frame-index { border-top: 2px solid var(--ink); padding: 0; }
+  #build-frames details { border-bottom: 1px solid var(--rule); padding: 9px 0; }
+  #build-frames summary { cursor: pointer; font-size: 14px; line-height: 1.45; font-weight: 500; }
+  #build-frames details p { margin: 7px 0; font-size: 13px; }
+  #build-frames p a, .build-part p a { text-decoration: underline; text-underline-offset: 3px; }
+  @media print { #build-frames details p { display: block; } }
   .build-view img { display: block; width: 100%; height: auto; }
   .build-part h3 { display: flex; align-items: baseline; gap: 12px; line-height: 1.3; }
   .build-part h3 span {
@@ -2194,9 +2201,9 @@
   <div class="cover-strip"></div>
 
   <div class="cover-head">
-    <div class="left">Project Dossier · v7.7</div>
+    <div class="left">Project Dossier · v7.8</div>
     <div class="center">DOC&nbsp;·&nbsp;YO&#8209;001</div>
-    <div class="right">Compiled 30 December 2026</div>
+    <div class="right">Compiled 31 December 2026</div>
   </div>
 
   <!-- watermark van behind everything -->
@@ -2263,7 +2270,7 @@
       </div>
       <div>
         <dt>Date</dt>
-        <dd>30 December 2026<br><span class="meta-sub">v7.7 · revision live</span></dd>
+        <dd>31 December 2026<br><span class="meta-sub">v7.8 · revision live</span></dd>
       </div>
     </dl>
   </div>
@@ -3021,18 +3028,48 @@
 
     <yoshi-assembly contenteditable="false"></yoshi-assembly>
 
-    <nav class="build-nav" aria-label="Workshop guides" data-build-revision="7.7">
+    <nav class="build-nav" aria-label="Workshop guides" data-build-revision="7.8">
+      <a href="#build-frames">Frames</a>
       <a href="#build-14h">Display</a>
       <a href="#build-05">Speakers</a>
-      <a href="#build-01g-c">Controls</a>
+      <a href="#build-01g-e">Controls</a>
       <a href="#build-01f">Audio</a>
       <a href="#build-02k1">Tape rack</a>
       <a href="#build-03b">Access panel</a>
+      <a href="#build-03c-r1">NUC carrier</a>
+      <a href="#build-03c-r2">Foundation</a>
       <a href="#build-02h">Shifter</a>
       <a href="#build-02l1">Under the flap</a>
       <a href="#build-cupholder">Cupholders</a>
       <a href="#build-02d">Earlier designs</a>
     </nav>
+
+    <article class="build-part" id="build-frames" aria-labelledby="part-Frames">
+      <div class="frame-index">
+        <details><summary>Display and top support</summary><p>Top controls support · 14H drill study · Display hood · CRT bezel · Left vent clamp shoe · Right vent clamp shoe · Isolated CRT bridge frame · Left CRT receiver channel · Right CRT receiver channel · Left CRT adapter web · Right CRT adapter web · Left CRT short return · Right CRT short return · Isolated post stations × 4</p></details>
+        <details><summary>Upper controls · full size</summary><p>Upper controls · layout · D1 full faceplate with posts · D2 mechanical board template · D3 toe clamps × 8</p></details>
+        <details><summary>Upper controls · test pieces only</summary><p>E1 support sample · E2 faceplate sample · E3 upper flex clip · E4 lower flex clip</p></details>
+        <details><summary>Audio and drawer</summary><p>Audio fascia · Cassette drawer · R1 drawer beam · Left drawer runner · Right drawer runner · Left slotted drawer guide · Right slotted drawer guide · Front guide tie · Drawer bar hanger · Twin spring carrier · Audio fascia clamps × 4 · Left drawer shoulder stop · Right drawer shoulder stop · Left rear anti-lift · Right rear anti-lift</p></details>
+        <details><summary>Tape frame and insert</summary><p>Left 02K tape frame · Right 02K tape frame · Upper frame splice · Lower frame splice · Left 02D frame hook · Right 02D frame hook · Eight-case rack · Left rack top riser · Right rack top riser</p></details>
+        <details><summary>Heater, wings and access</summary><p>Left heater support · Right heater support · Driver side wing · Passenger side wing · Fixed sill and surround · Left T3 guide plate · Right T3 guide plate · Left T3 cover slider · Right T3 cover slider · Lift-out cover</p></details>
+        <details><summary>Console and storage</summary><p>½″ plywood open box · Console base · Front console top plate · Base enclosure · Storage flap · Scalloped locating frame · Rounded shifter plate · Left plate clamp · Right plate clamp · Left bin cleat · Right bin cleat · Under-flap bin · Phone cradle · Left wraparound cradle · Right wraparound cradle</p></details>
+        <details><summary>03C R1 · NUC carrier</summary><p>P1 fixed NUC frame · P2 cable comb cap · P3 lift-out crossbar · Left A fixed steel strip · Right A fixed steel strip · Left B removable steel strip · Right B removable steel strip</p></details>
+        <details><summary>03C R2 · foundation</summary><p>D2 sleeved rear top plate · S1 formed steel saddle · Left P4 upright · Right P4 upright · Compression sleeves × 12</p></details>
+        <details><summary>Speaker mounts</summary><p>Driver speaker shroud · Passenger speaker shroud · Driver speaker bezel · Passenger speaker bezel · Driver left vent clip · Driver right vent clip · Passenger left vent clip · Passenger right vent clip</p></details>
+        <details><summary>Earlier frames and retained originals</summary>
+          <p>Keep the printed rear top plate for comparison with the sleeved D2 copy. The 14H drilling study reuses the printed upper support.</p>
+          <p>The original storage frame, 02B carriers, early profile cradles, 02E–G shifter studies, earlier access sill, WE-001 inclined and level cradles, 01C–E trial support copies and 14D–F display studies stay out of the active build count.</p>
+        </details>
+      </div>
+      <div>
+        <h3 class="sub-name" id="part-Frames"><span>06 / 02</span> Structural frames &amp; mounts</h3>
+        <p>Open a group for its parts. To locate a piece or record progress, use <strong>Structural frames &amp; mounts</strong> under the assembly map. The map tracks 106 entries, including 90 frame, mount and test entries. Some entries represent a matched set.</p>
+        <p><strong>Upper stack.</strong> Leave the controls faceplate off for access to the four underside screws on <a href="#build-14h">14H</a>. Keep the metal CRT bridge independent of the printed hood. The <a href="#build-01g-e">clip trial</a> checks whether the controls can go in last and come back out from the cabin.</p>
+        <p><strong>Lower stack.</strong> The heater supports sit beside the two side wings. The fixed 03B surround stays in place when the center cover lifts out. Fit the NUC carrier and foundation together before checking cover travel, cable access and clearance at the shifter.</p>
+        <p><strong>Console.</strong> The printed walls rest on a ½″ open plywood box. Space directly under the rear cable slots remains open. The base enclosure and rear deck are separate from the front console base and top plate.</p>
+        <a class="build-guide" href="buildout/Yoshi-structural-frames.csv" download>Download the frame list <small>CSV · includes the retained rear plate</small> <span aria-hidden="true">↓</span></a>
+      </div>
+    </article>
 
     <article class="build-part" id="build-14h" aria-labelledby="part-14H">
       <a class="build-view" href="buildout/14H/Yoshi-14H-front.png" target="_blank" rel="noopener">
@@ -3085,13 +3122,50 @@
       </div>
     </article>
 
+    <article class="build-part" id="build-01g-e" aria-labelledby="part-01G-E">
+      <a class="build-view" href="buildout/01G-E/Yoshi-01G-E.png" target="_blank" rel="noopener">
+        <img src="buildout/01G-E/Yoshi-01G-E.png" width="900" height="860" loading="lazy" alt="Upper and lower flex clips seated in a short section of the support frame">
+      </a>
+      <div>
+        <h3 class="sub-name" id="part-01G-E"><span>01G-E</span> Front-fit clip trial</h3>
+        <p><strong>Bench test in progress.</strong> The rear bolts on the full-size faceplate become inaccessible once the stack is together. This short sample reproduces the 35.30 mm opening and 5 mm lips. Two identical clips attach to the faceplate posts before insertion. The circuit board stays out.</p>
+        <p>Check that both clips snap home, the pads sit flush and the faceplate releases from the front. Stop if it binds. The open sides give access to release the sample by hand. Log the filament, ten cycles, any rattle, scraping or permanent bend.</p>
+        <p>Keep the existing support intact for this test. The side guides belong to the sample. Decide on a slot or rail after checking alignment and release. Full-panel retention and heat life remain open.</p>
+        <a class="build-guide" href="buildout/01G-E/Yoshi-01G-E.pdf" target="_blank" rel="noopener">Open 01G-E guide <small>PDF · 1 page</small> <span aria-hidden="true">↗</span></a>
+        <ul class="build-files" aria-label="01G-E downloads">
+          <li><a href="buildout/01G-E/Yoshi-01G-E.3mf" download>Print the four pieces <small>3MF</small></a></li>
+          <li><a href="buildout/01G-E/Yoshi-01G-E.zip" download>Bench kit <small>ZIP</small></a></li>
+          <li><a href="buildout/01G-E/Yoshi-01G-E-clip.step" download>Clip <small>STEP</small></a></li>
+          <li><a href="buildout/01G-E/Yoshi-01G-E-feed.png" target="_blank" rel="noopener">Screw entry <small>PNG</small></a></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="build-part" id="build-01g-d" aria-labelledby="part-01G-D">
+      <a class="build-view" href="buildout/01G-D/Yoshi-01G-D.png" target="_blank" rel="noopener">
+        <img src="buildout/01G-D/Yoshi-01G-D.png" width="1660" height="378" loading="lazy" alt="Rear of the full-width upper controls showing separate toe clamps and board mounts">
+      </a>
+      <div>
+        <h3 class="sub-name" id="part-01G-D"><span>01G-D</span> Independent faceplate clamps</h3>
+        <p><strong>Full-size reference.</strong> Eight small toe clamps hold the faceplate to the printed support. Eight separate posts carry the board. With the board removed, the clamps still capture the lips.</p>
+        <p>These screws need rear access. Hold off on a full print while the front-fit sample is being tested. The matching board outline and hole pattern are a mechanical template only. Keep the <a href="#build-01g-c">01G-C control layout and legends</a> and set aside its earlier fastening scheme.</p>
+        <a class="build-guide" href="buildout/01G-D/Yoshi-01G-D.pdf" target="_blank" rel="noopener">Open 01G-D guide <small>PDF · 2 pages</small> <span aria-hidden="true">↗</span></a>
+        <ul class="build-files" aria-label="01G-D downloads">
+          <li><a href="buildout/01G-D/Yoshi-01G-D-section.png" target="_blank" rel="noopener">Clamp section <small>PNG</small></a></li>
+          <li><a href="buildout/01G-D/Yoshi-01G-D.zip" download>CAD and board layout <small>ZIP</small></a></li>
+          <li><a href="buildout/01G-D/Yoshi-01G-D.3mf" download>Faceplate <small>3MF</small></a></li>
+          <li><a href="buildout/01G-D/Yoshi-01G-D-clamps.3mf" download>Eight clamps <small>3MF</small></a></li>
+        </ul>
+      </div>
+    </article>
+
     <article class="build-part" id="build-01g-c" aria-labelledby="part-01G-C">
       <a class="build-view" href="buildout/01G-C/Yoshi-01G-C-Fusion-transfers.png" target="_blank" rel="noopener">
         <img src="buildout/01G-C/Yoshi-01G-C-Fusion-transfers.png" width="1460" height="690" loading="lazy" alt="Ivory legends on the cocoa upper controls, with the audio panel below">
       </a>
       <div>
         <h3 class="sub-name" id="part-01G-C"><span>01G-C</span> Upper controls</h3>
-        <p>SYS wakes the console. Turn SCREEN to dim the display or press it to go dark. PAGE turns to browse and presses to select. Try the full-size paper layout for reach, then print the rocker and encoder test before the fascia.</p>
+        <p>SYS wakes the console. Turn SCREEN to dim the display or press it to go dark. PAGE turns to browse and presses to select. Use the paper layout for reach. See <a href="#build-01g-e">01G-E</a> for the current attachment test.</p>
         <a class="build-guide" href="buildout/01G-C/Yoshi-01G-C-hardware.pdf" target="_blank" rel="noopener">Open 01G-C guide <small>PDF &middot; 2 pages</small> <span aria-hidden="true">↗</span></a>
         <ul class="build-files" aria-label="01G-C downloads">
           <li><a href="buildout/01G-C/Yoshi-01G-C-hybrid.pdf" download>Paper layout <small>PDF</small></a></li>
@@ -3171,6 +3245,42 @@
           <li><a href="buildout/03B/Yoshi-03B-X1C-service-mounts.zip" download>Print kit <small>ZIP</small></a></li>
           <li><a href="buildout/03B/Yoshi-03B-service-panel.f3d" download>Fusion <small>F3D</small></a></li>
           <li><a href="buildout/03B/Yoshi-03B-test-fit.3mf" download>Slider test <small>3MF</small></a></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="build-part" id="build-03c-r1" aria-labelledby="part-03C-R1">
+      <a class="build-view" href="buildout/03C-R1/Yoshi-03C-R1.png" target="_blank" rel="noopener">
+        <img src="buildout/03C-R1/Yoshi-03C-R1.png" width="894" height="850" loading="lazy" alt="Fixed A strips mounted to the twin green uprights of the R2 console foundation">
+      </a>
+      <div>
+        <h3 class="sub-name" id="part-03C-R1"><span>03C-R1</span> Lift-out NUC carrier</h3>
+        <p>The computer sits behind the 03B cover. P1 holds the fixed A strips (165 × 12 mm). P2 caps the cable comb. Two 135 × 12 mm B strips and the P3 crossbar come out with the computer. Check the actual NUC against the 85 mm hole spacing.</p>
+        <p>Remove the cover and unplug the cables. Undo both upper release screws, lift about 4.5 mm and pull toward the cabin. Check plug clearance, pocket engagement and cooling with the cover closed. The service animation shows R1 alone. The fixed rails now attach to <a href="#build-03c-r2">R2 below</a>.</p>
+        <a class="build-guide" href="buildout/03C-R1/Yoshi-03C-R1.pdf" target="_blank" rel="noopener">Open 03C-R1 guide <small>PDF · Letter · 2 pages</small> <span aria-hidden="true">↗</span></a>
+        <ul class="build-files" aria-label="03C-R1 downloads">
+          <li><a href="buildout/03C-R1/Yoshi-03C-R1-service.html" target="_blank" rel="noopener">Service animation <small>HTML</small></a></li>
+          <li><a href="buildout/03C-R1/Yoshi-03C-R1-A4.pdf" target="_blank" rel="noopener">A4 guide <small>PDF</small></a></li>
+          <li><a href="buildout/03C-R1/Yoshi-03C-R1.3mf" download>P1, P2 and P3 <small>3MF</small></a></li>
+          <li><a href="buildout/03C-R1/Yoshi-03C-R1.zip" download>Carrier kit <small>ZIP</small></a></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="build-part" id="build-03c-r2" aria-labelledby="part-03C-R2">
+      <a class="build-view" href="buildout/03C-R2/Yoshi-03C-R2.png" target="_blank" rel="noopener">
+        <img src="buildout/03C-R2/Yoshi-03C-R2.png" width="840" height="857" loading="lazy" alt="Two green uprights above the sleeved rear plate and blue steel saddle">
+      </a>
+      <div>
+        <h3 class="sub-name" id="part-03C-R2"><span>03C-R2</span> Console foundation</h3>
+        <p>R2 supports the R1 carrier. Each P4 upright braces one fixed strip at two points. The sleeved rear plate D2 has eight new bores. Keep all 13 cable runs open. The formed S1 saddle fits beneath the deck with a blank firewall flange. The assembly uses 12 compression sleeves.</p>
+        <p>Check the deck edge, heater pipe grommets, wiring and shifter travel in the van. The narrow shelf and plywood stay clear. Test for movement before adding any upper brace to the fixed surround or wings. Keep the cover removable.</p>
+        <p><strong>Fit study.</strong> No vehicle drill pattern or load rating. The kit covers P4 and S1. The original plate and native D2 remain in the local Fusion project. Verify bends and clearance before cutting steel.</p>
+        <a class="build-guide" href="buildout/03C-R2/Yoshi-03C-R2.pdf" target="_blank" rel="noopener">Open 03C-R2 guide <small>PDF · Letter · 4 pages</small> <span aria-hidden="true">↗</span></a>
+        <ul class="build-files" aria-label="03C-R2 downloads">
+          <li><a href="buildout/03C-R2/Yoshi-03C-R2-A4.pdf" target="_blank" rel="noopener">A4 guide <small>PDF</small></a></li>
+          <li><a href="buildout/03C-R2/Yoshi-03C-R2.3mf" download>P4 pair <small>3MF</small></a></li>
+          <li><a href="buildout/03C-R2/Yoshi-03C-R2.zip" download>P4 and S1 kit <small>ZIP</small></a></li>
         </ul>
       </div>
     </article>
@@ -3514,7 +3624,7 @@
       </div>
       <div>
         <h5>Document</h5>
-        <p>Yoshi Project Dossier<br>v7.7 · compiled 30 December 2026<br>DOC · YO-001</p>
+        <p>Yoshi Project Dossier<br>v7.8 · compiled 31 December 2026<br>DOC · YO-001</p>
       </div>
     </div>
   </section>
@@ -3568,8 +3678,8 @@ window.DossierApp = (function() {
   const SUPABASE_URL = 'https://odhvdtlhgvrpxcxsuzke.supabase.co';
   const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9kaHZkdGxoZ3ZycHhjeHN1emtlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzkxNDAyNDgsImV4cCI6MjA5NDcxNjI0OH0.b3Df-ifRyqKECA2PV0cFHTj12KK6xMzaZu_w7xN99uU';
 
-  const VERSION = 'v7.7';
-  const COMPILED = '30 December 2026';
+  const VERSION = 'v7.8';
+  const COMPILED = '31 December 2026';
 
   /* Shared Supabase REST helper */
   function sb(path, opts) {
@@ -5489,7 +5599,7 @@ document.addEventListener('click', function(e) {
   // and extra blocks. Subsequent edits carry the current revision on the nav.
   function restoreWorkshop(sec, saved) {
     saved.querySelectorAll('yoshi-assembly').forEach(el => el.remove());
-    if (!saved.querySelector('[data-build-revision="7.7"]')) {
+    if (!saved.querySelector('[data-build-revision="7.8"]')) {
       const lead = saved.querySelector('.lead');
       if (lead?.textContent.startsWith('From the cassette drawer to the shifter,') ||
           lead?.textContent.startsWith('From the display down to the shifter,')) {
@@ -5502,6 +5612,12 @@ document.addEventListener('click', function(e) {
       saved.querySelectorAll('.build-nav, .build-archive, article#build-02g').forEach(el => el.remove());
       sec.querySelectorAll('.build-nav, .build-part, .build-archive').forEach(item => {
         const previous = item.id && saved.querySelector('#' + item.id);
+        if (item.id === 'build-01g-c' && previous) {
+          const copy = previous.querySelector('p');
+          if (copy?.textContent.endsWith('then print the rocker and encoder test before the fascia.')) {
+            copy.replaceWith(item.querySelector('p').cloneNode(true));
+          }
+        }
         const needsUpdate = item.id === 'build-02k1' || item.id === 'build-02d' ||
           (item.id === 'build-01e' && previous && !previous.querySelector('[href="#build-01f"]'));
         if (previous && needsUpdate) previous.remove();
@@ -5616,6 +5732,6 @@ document.addEventListener('click', function(e) {
 })();
 </script>
 
-<script src="buildout/assembly.js?v=7.7"></script>
+<script src="buildout/assembly.js?v=7.8"></script>
 </body>
 </html>

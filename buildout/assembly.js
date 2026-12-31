@@ -9,19 +9,19 @@
   const parts = {
     'hood-14h':['Display hood','14h','stack'],
     'bezel-14h':['CRT bezel','14h','stack'],
-    'carrier-14g':['Isolated CRT carrier','14g','inside'],
-    'support':['Top controls support','14h','inside',1],
-    'controls-01gc':['Upper controls','01g-c','stack'],
+    'carrier-14g':['Isolated CRT bridge frame','14g','inside'],
+    'support':['Top controls support · 14H drill study','14h','inside',1],
+    'controls-01gc':['Upper controls · layout','01g-c','stack'],
     'audio-01e':['Audio fascia','01e','stack'],
     'face-01f':['WE-001 drawer face','01f','stack'],
     'drawer-01e':['Cassette drawer','01e','inside'],
-    'beam-r1':['Drawer beam','01e','inside'],
+    'beam-r1':['R1 drawer beam','01e','inside'],
     'runner-l':['Left drawer runner','01e','inside'],
     'runner-r':['Right drawer runner','01e','inside'],
-    'frame-l':['Left tape frame','02k1','stack'],
-    'frame-r':['Right tape frame','02k1','stack'],
-    'hook-l':['Left frame hook','02k1','mounts'],
-    'hook-r':['Right frame hook','02k1','mounts'],
+    'frame-l':['Left 02K tape frame','02k1','stack'],
+    'frame-r':['Right 02K tape frame','02k1','stack'],
+    'hook-l':['Left 02D frame hook','02k1','mounts'],
+    'hook-r':['Right 02D frame hook','02k1','mounts'],
     'splice-top':['Upper frame splice','02k1','mounts'],
     'splice-base':['Lower frame splice','02k1','mounts'],
     'rack-02k1':['Eight-case rack','02k1','stack'],
@@ -34,11 +34,11 @@
     'keeper-r3':['Right tape keeper 3','02k1','stack'],
     'keeper-r4':['Right tape keeper 4','02k1','stack'],
     'wing-l':['Driver side wing','03b','console'],
-    'surround-03b':['Access panel surround','03b','console'],
+    'surround-03b':['Fixed sill and surround','03b','console'],
     'cover-03b':['Lift-out cover','03b','console'],
     'wing-r':['Passenger side wing','03b','console'],
     'console-base':['Console base','02h','console',1],
-    'top':['Console top plate','02h','console',1],
+    'top':['Front console top plate','02h','console',1],
     'plate-02h':['Rounded shifter plate','02h','console'],
     'tray-02h':['Shifter tray','02h','console'],
     'badge-02h':['Shift legend','02h','console'],
@@ -50,7 +50,7 @@
     'cleat-r':['Right bin cleat','02l1','inside'],
     'clamp-l':['Left plate clamp','02h','mounts'],
     'clamp-r':['Right plate clamp','02h','mounts'],
-    'seat-02h':['Scalloped seat','02h','mounts'],
+    'seat-02h':['Scalloped locating frame','02h','mounts'],
     'cup-l':['Left cupholder','cupholder','console',1],
     'cup-r':['Right cupholder','cupholder','console',1],
     'cradle-l':['Left wraparound cradle','cupholder','inside'],
@@ -61,12 +61,70 @@
       parts[key+'-'+side]=[place+' '+name,'05','speakers'];
     }
   }
+  // The original part IDs carry the shared progress history across revisions.
+  const pair=(key,name,guide,view)=>{
+    for (const [suffix,label] of [['l','Left'],['r','Right']])
+      parts[key+'-'+suffix]=[label+' '+name,guide,view];
+  };
+  pair('heater','heater support','frames','frames');
+  parts['heater-l'][3]=1;
+  pair('backing','T3 guide plate','03b','frames');
+  pair('slider','T3 cover slider','03b','frames');
+  pair('riser','rack top riser','02k1','frames');
+  pair('guide','slotted drawer guide','01e','frames');
+  pair('stop','drawer shoulder stop','01e','frames');
+  pair('anti','rear anti-lift','01e','frames');
+  pair('receiver','CRT receiver channel','14g','frames');
+  pair('web','CRT adapter web','14g','frames');
+  pair('return','CRT short return','14g','frames');
+  pair('shoe','vent clamp shoe','14h','frames');
+  pair('steel-a','A fixed steel strip','03c-r1','nuc');
+  pair('steel-b','B removable steel strip','03c-r1','nuc');
+  pair('p4','P4 upright','03c-r2','nuc');
+  Object.assign(parts,{
+    'enclosure':['Base enclosure','frames','frames',1],
+    'box-ply':['½″ plywood open box','frames','frames'],
+    'guide-tie':['Front guide tie','01e','frames'],
+    'hanger':['Drawer bar hanger','01e','frames'],
+    'spring-carrier':['Twin spring carrier','01e','frames'],
+    'audio-clamps':['Audio fascia clamps × 4','01e','frames'],
+    'posts-14g':['Isolated post stations × 4','14g','frames'],
+    'p1':['P1 fixed NUC frame','03c-r1','nuc'],
+    'p2':['P2 cable comb cap','03c-r1','nuc'],
+    'p3':['P3 lift-out crossbar','03c-r1','nuc'],
+    's1':['S1 formed steel saddle','03c-r2','nuc'],
+    'deck-d2':['D2 sleeved rear top plate','03c-r2','nuc'],
+    'sleeves':['Compression sleeves × 12','03c-r2','nuc'],
+    'fascia-d':['D1 full faceplate with posts','01g-d','bench'],
+    'board-d':['D2 mechanical board template','01g-d','bench'],
+    'clamps-d':['D3 toe clamps × 8','01g-d','bench'],
+    'sample-e':['E1 support sample','01g-e','bench'],
+    'strip-e':['E2 faceplate sample','01g-e','bench'],
+    'clip-t':['E3 upper flex clip','01g-e','bench'],
+    'clip-b':['E4 lower flex clip','01g-e','bench']
+  });
+  const structures=[
+    ['Display and top support','support hood-14h bezel-14h shoe-l shoe-r carrier-14g receiver-l receiver-r web-l web-r return-l return-r posts-14g'],
+    ['Upper controls · full size','controls-01gc fascia-d board-d clamps-d'],
+    ['Upper controls · test pieces only','sample-e strip-e clip-t clip-b'],
+    ['Audio and drawer','audio-01e drawer-01e beam-r1 runner-l runner-r guide-l guide-r guide-tie hanger spring-carrier audio-clamps stop-l stop-r anti-l anti-r'],
+    ['Tape frame and insert','frame-l frame-r splice-top splice-base hook-l hook-r rack-02k1 riser-l riser-r'],
+    ['Heater, wings and access','heater-l heater-r wing-l wing-r surround-03b backing-l backing-r slider-l slider-r cover-03b'],
+    ['Console and storage','box-ply console-base top enclosure flap seat-02h plate-02h clamp-l clamp-r cleat-l cleat-r bin-02l1 phone-02l1 cradle-l cradle-r'],
+    ['03C R1 · NUC carrier','p1 p2 p3 steel-a-l steel-a-r steel-b-l steel-b-r'],
+    ['03C R2 · foundation','deck-d2 s1 p4-l p4-r sleeves'],
+    ['Speaker mounts','shell-l shell-r ring-l ring-r clip1-l clip2-l clip1-r clip2-r']
+  ].map(([title,keys])=>[title,keys.split(' ')]);
+  const structuralCount=structures.reduce((sum,[,keys])=>sum+keys.length,0);
   const views = {
     cabin:['In the van','hood-14h','0 0 1200 740'],
     stack:['Center stack','controls-01gc','405 27 390 355'],
     console:['Console','plate-02h','333 354 534 386'],
     speakers:['Speakers','grille-l','0 0 820 440'],
     inside:['Inside','carrier-14g','0 0 880 582'],
+    frames:['Frames','heater-l','0 0 880 582'],
+    nuc:['NUC','p1','0 0 880 582'],
+    bench:['Clip test','sample-e','0 0 880 582'],
     mounts:['Mounts','clamp-l','0 0 820 440']
   };
   const piece=(key,art)=>`<g data-part="${key}"><title>${parts[key][0]}</title>${art}</g>`;
@@ -349,6 +407,71 @@
   window.addEventListener('online',poll);
   document.addEventListener('visibilitychange',poll);
 
+  // Separate exploded views keep hardware accessible even behind the casing.
+  const iron='#506372',fir='#296150',cocoa='#724a35',bronze='#a45324',ink='#42382e',bone='#faf7f0';
+  const tag=(x,y,s)=>text(x,y,s,14,ink);
+  const cap=(x,y,s)=>text(x,y,s,16,'#853812');
+  const rivet=(x,y)=>oval(x,y,3,3,bone,'#25383a',1);
+  const rail=(x,y,w,h,c)=>box(x,y,w,h,3,c,'#34383b',1)+rivet(x+w/2,y+9)+rivet(x+w/2,y+h-9);
+  function frames(){
+    const frame=(x,y,w,h,c)=>box(x,y,w,h,5,c)+box(x+9,y+8,w-18,h-16,2,bone);
+    const shapes={
+      strip:box(0,10,64,15,2,iron)+rivet(7,17)+rivet(57,17),
+      slot:box(0,7,64,21,4,fir)+box(9,14,46,7,3,bone),
+      shoe:path('M5 0H22V19H60V32H5Z',iron)+rivet(46,25),
+      block:box(3,4,58,26,4,cocoa)+rivet(14,17)+rivet(50,17),
+      spring:box(2,4,60,27,3,iron)+oval(18,17,8,8,bone)+oval(46,17,8,8,bone),
+      set:repeat(4,i=>box(i*17,3,12,28,2,bronze)+rivet(6+i*17,12)),
+      channel:path('M0 3H10V22H54V3H64V32H0Z',iron),
+      outer:frame(0,0,64,35,cocoa),
+      wedge:path('M0 33L19 1H61V33Z',fir)+rivet(27,14)+rivet(52,22)
+    };
+    const rows=[
+      ['14G   /   CRT MOUNT',['receiver','Channel','channel'],['web','Web','block'],['return','Return','shoe'],['posts-14g','Posts × 4','set',1]],
+      ['14H + 02K1   /   VENT AND RACK',['shoe','Vent shoe','shoe'],['riser','Top riser','wedge'],['frame','Rack half','outer']],
+      ['01E   /   DRAWER TRAVEL',['guide','Guide','slot'],['stop','Stop','block'],['anti','Anti-lift','shoe']],
+      ['01E   /   FASCIA AND TIE',['guide-tie','Guide tie','strip',1],['hanger','Bar hanger','shoe',1],['spring-carrier','Twin carrier','spring',1],['audio-clamps','Clamps × 4','set',1],['beam-r1','Beam','channel',1]],
+      ['03B   /   HEATER AND ACCESS',['heater','Heater','wedge'],['backing','T3 guide','slot'],['slider','Slider','strip']],
+      ['BASE   /   CONSOLE',['box-ply','Plywood','outer',1],['console-base','Base','channel',1],['top','Top plate','block',1],['enclosure','Enclosure','outer',1],['deck-d2','Rear D2','slot',1]]
+    ];
+    return rows.map(([label,...items],row)=>{
+      const y=12+row*94, tiles=items.flatMap(([key,short,shape,one])=>one?[[key,short,shape]]:['l','r'].map(s=>[key+'-'+s,short+' '+s.toUpperCase(),shape]));
+      return line('M24 '+y+'H856','#c9c0b1')+cap(440,y+20,label)+tiles.map(([key,short,shape],i)=>{
+        const x=30+(i+.5)*820/tiles.length;
+        return piece(key,group('translate('+(x-32)+' '+(y+30)+')',shapes[shape])+tag(x,y+84,short));
+      }).join('');
+    }).join('');
+  }
+  function nuc(){
+    let art=cap(211,38,'03C R1  /  FIXED')+cap(626,38,'03C R1  /  LIFT-OUT')+
+      line('M422 19V320M26 336H854','#c9c0b1')+cap(432,365,'03C R2  /  CONSOLE FOUNDATION');
+    for(const [i,k] of ['l','r'].entries()){
+      const x=70+i*276, b=522+i*213, u=190+i*474;
+      art+=piece('steel-a-'+k,rail(x,65,20,213,iron)+tag(x+10,302,'A '+k.toUpperCase()))+
+        piece('steel-b-'+k,rail(b,82,20,183,iron)+tag(b+10,292,'B '+k.toUpperCase()))+
+        piece('p4-'+k,rail(u,384,21,71,fir)+box(u-19,449,59,12,2,fir)+tag(u+(i?59:-38),416,'P4 '+k.toUpperCase()));
+    }
+    art+=piece('p1',path('M122 265V72H146V234H282V72H306V265Z',fir)+rivet(134,85)+rivet(294,85)+tag(214,291,'P1 · fixed frame'))+
+      piece('p2',box(164,162,99,22,3,cocoa)+repeat(7,i=>box(171+i*13,175,6,9,2,bone))+tag(214,148,'P2 · comb'))+
+      piece('p3',box(566,149,147,34,3,fir)+rivet(576,166)+rivet(703,166)+tag(639,135,'P3 · tie bar'))+
+      piece('sleeves',repeat(12,i=>oval(358+i*14,425,6,9,iron)+oval(358+i*14,425,3,5,bone))+tag(435,402,'12 sleeves'))+
+      piece('deck-d2',box(140,475,602,37,4,cocoa)+repeat(13,i=>box(277+i*26,482,15,23,3,bone))+text(201,498,'D2 · deck',14,bone))+
+      piece('s1',path('M140 558V528H742V558H714V546H168V558Z',iron)+text(441,542,'S1 · saddle with blank flange',14,bone));
+    return art;
+  }
+  function bench(){
+    const clip=path('M0 14H32L50 4H118L131 18L119 25L114 16H54L34 28H0Z',bronze)+rivet(15,21);
+    return cap(439,43,'01G-E  /  BENCH SAMPLE  ·  TEST IN PROGRESS')+
+      piece('strip-e',box(106,90,26,185,5,cocoa)+repeat(3,i=>box(128,100+i*71,48,22,3,cocoa))+tag(146,302,'E2 · faceplate'))+
+      piece('clip-t',group('translate(261 90)',clip)+tag(326,79,'E3 · upper'))+
+      piece('clip-b',group('translate(261 273) scale(1 -1)',clip)+tag(326,303,'E4 · lower'))+
+      line('M185 183H468L451 173M468 183L451 193',iron,3)+tag(327,169,'Push from cabin')+
+      piece('sample-e',path('M522 75H708V290H522V239H549V267H681V98H549V126H522Z',iron)+tag(616,176,'E1 · support')+tag(616,199,'35.30 opening')+tag(616,221,'5.00 lips'))+
+      line('M30 334H850','#c9c0b1')+cap(440,370,'01G-D  /  FULL SIZE  ·  REAR ACCESS REQUIRED')+
+      piece('fascia-d',box(42,417,287,74,6,cocoa)+repeat(8,i=>rivet(60+i*36,428)+rivet(60+i*36,479))+repeat(6,i=>box(60+i*43,439,30,28,3,bone))+tag(185,522,'D1 · fascia and posts'))+
+      piece('clamps-d',repeat(8,i=>box(374+(i%4)*27,412+Math.floor(i/4)*48,19,38,2,bronze)+rivet(384+(i%4)*27,425+Math.floor(i/4)*48))+tag(426,522,'D3 · 8 toes'))+
+      piece('board-d',box(525,417,309,74,4,fir)+repeat(4,i=>rivet(550+i*86,428)+rivet(550+i*86,480))+text(680,460,'MECHANICAL ONLY',16,bone)+tag(680,522,'D2 · separate board'));
+  }
   const css=`
     :host{display:block;font:14px/1.4 var(--sans,sans-serif);color:var(--ink);container-type:inline-size;break-inside:avoid}
     *{box-sizing:border-box}
@@ -398,6 +521,17 @@
     .progress{display:flex;gap:2px;height:5px;margin-top:10px}
     .progress span{transition:width .18s}
     [hidden]{display:none!important}
+    .index{border-top:1px solid var(--rule);margin-top:12px;padding:10px 0 0}
+    .index summary{font-size:15px;font-weight:600;cursor:pointer}
+    .index summary span{font:12px var(--mono);color:var(--ink-mid);margin-left:6px;white-space:nowrap}
+    .index p{font-size:13px;color:var(--ink-mid);margin:10px 0}
+    .family{border-top:1px solid var(--rule);padding:10px 0 6px}
+    .family strong{font:500 12px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--signal)}
+    .family div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:5px;margin-top:6px}
+    .family button{display:flex;align-items:center;text-align:left;gap:7px;padding:6px 9px}
+    .family button i{width:9px;height:9px;border-radius:50%;flex:none}
+    .family button[aria-current=true]{border-color:var(--ink);background:#f9f3e6}
+    @container(min-width:651px){.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}.modes{display:contents}.strip button{padding:6px 4px}.tint{justify-content:center}}
     @container(max-width:650px){
       .top{gap:5px}.stages{grid-template-columns:1fr 1fr}.stages button{font-size:13px}
       .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
@@ -427,7 +561,7 @@
             <button class="tint" aria-pressed="false"><i></i>Status colors</button>
           </div>
           <div class="canvas"><svg xmlns="http://www.w3.org/2000/svg" role="img"></svg><span class="hover" hidden></span></div>
-          <div class="caption"><span>Tap a piece or choose from the list.</span><span></span></div>
+          <div class="caption"><span>Tap a piece or browse the frame list below.</span><span></span></div>
           <div class="selection">
             <div class="choose"><select aria-label="Piece and current status">${Object.keys(parts).map(k=>`<option value="${k}"></option>`).join('')}</select></div>
             <a></a>
@@ -440,7 +574,19 @@
             <div class="network"><span role="status"></span><button hidden>Refresh</button></div>
             <span>Anyone with the link can change these statuses.</span>
           </div>
+          <details class="index">
+            <summary>Structural frames &amp; mounts <span>${structuralCount} entries</span></summary>
+            <p>Select a part to locate it and see its workshop guide. Colored dots follow the shared build status. Test pieces are separate from full-size parts.</p>
+            ${structures.map(([name,keys])=>`<div class="family"><strong>${name}</strong><div>${keys.map(k=>`<button type="button" data-find="${k}"><i></i>${parts[k][0]}</button>`).join('')}</div></div>`).join('')}
+          </details>
         </section>`;
+      root.querySelectorAll('[data-find]').forEach(btn=>btn.onclick=()=>{
+        const k=btn.dataset.find;
+        this.show(parts[k][2],k);
+        $('.index').open=false;
+        $('select').focus({preventScroll:true});
+        $('.canvas').scrollIntoView({block:'center',behavior:'instant'});
+      });
       $('.network button').onclick=sync;
       $('.tint').onclick=()=>{this.tinted=!this.tinted;this.update()};
       $('select').onchange=e=>this.show(parts[e.target.value][2],e.target.value);
@@ -481,7 +627,7 @@
       this.view=view;
       const svg=this.shadowRoot.querySelector('svg');
       const [name,initial,bounds]=views[view];
-      const service={speakers,inside,mounts};
+      const service={speakers,inside,mounts,frames,nuc,bench};
       const art=service[view]?box(0,0,880,582,0,'@paper')+service[view]():cabin()+stack()+lower();
       svg.setAttribute('viewBox',bounds);
       svg.setAttribute('aria-label',name+' schematic. Use the piece list below for keyboard access.');
@@ -502,13 +648,20 @@
       $('.network span').textContent=pending.size?'Saving…':note;
       $('.network').classList.toggle('bad',trouble);
       $('.network button').hidden=!trouble;
-      $('.caption span:last-child').textContent=['inside','speakers','mounts'].includes(this.view)?'Service view · schematic':'Driver at left · schematic';
+      $('.caption span:last-child').textContent=['inside','speakers','mounts','frames','nuc','bench'].includes(this.view)?'Service view · schematic':'Driver at left · schematic';
       $('.tint').setAttribute('aria-pressed',this.tinted);
       root.querySelectorAll('[data-view]').forEach(el=>el.setAttribute('aria-pressed',this.view===el.dataset.view));
       root.querySelectorAll('[data-part]').forEach(el=>{
         const k=el.dataset.part;
         el.classList.toggle('selected',k===this.key);
         el.firstElementChild.style.filter=this.tinted?'url(#wash'+state[k]+')':'';
+      });
+      root.querySelectorAll('[data-find]').forEach(btn=>{
+        const k=btn.dataset.find;
+        btn.querySelector('i').style.background=colors[state[k]];
+        btn.title=parts[k][0]+' · '+stages[state[k]];
+        btn.setAttribute('aria-label',btn.title);
+        btn.setAttribute('aria-current',String(k===this.key));
       });
       for (const option of $('select').options) {
         const k=option.value;
@@ -517,7 +670,7 @@
       $('select').value=this.key;
       const url=$('a');
       url.href='#build-'+guide;
-      url.textContent=(guide==='cupholder'?'Dash 3':guide.toUpperCase())+' workshop ↓';
+      url.textContent=guide==='frames'?'Structural notes ↓':(guide==='cupholder'?'Dash 3':guide.toUpperCase())+' workshop ↓';
       const values=Object.values(state);
       root.querySelectorAll('[data-stage]').forEach((el,i)=>{
         const count=values.filter(s=>s===i).length;

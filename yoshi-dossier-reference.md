@@ -14,6 +14,16 @@
 
 ---
 
+## v7.8 — 31 December 2026
+
+- § 06 now tracks 106 entries across nine views. The 90-entry frame and mount index includes both heater supports, the upper support, CRT bridge and receivers, drawer hardware, rack halves, splices and risers, speaker mounts, wings, 03B surround, console supports, the plywood box and the NUC assembly. The CSV also lists the retained original rear plate for comparison.
+- Existing status keys are preserved. New items start at design pending unless identified as printed fixed geometry. A stage records workshop progress. It does not establish fit or a load rating. The printed upper support and its 14H drill study share one key.
+- 01G-C defines layout and legends. 01G-D separates the eight clamp seats from the eight board posts. Fastener access is blocked in the assembled stack. 01G-E is a short two-clip trial with the board removed. Record front release, seating, wear and rattle before changing the full fascia or cutting a rail.
+- 03C R1 is the lift-out NUC carrier. R2 adds the console foundation beneath it. D2 preserves the 13 cable runs. S1 has a blank flange. Confirm actual service clearance, console edge fit, heat and vibration. The upper tie remains optional and the lift-out cover stays free.
+- The workshop downloads include print plates, guides and exchange files. The native project, D2 deck, vehicle photos and chat notes stay local. Keep the assembly script cache version and build revision in step when revising the catalog.
+
+---
+
 ## v7.7 — 30 December 2026
 
 - The § 06 assembly drawing links the dash, speakers, center stack, service hardware and console to the workshop catalog. Use the part menu for the smallest pieces. The drawing is schematic. Use the CAD and gauges for dimensions.
